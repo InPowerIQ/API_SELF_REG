@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report DataSourceName="sdsOnboardItems" Width="8.5in" Name="Customform" xmlns="http://schemas.telerik.com/reporting/2020/2.0">
+  <Style>
+    <BorderStyle Left="None" Right="None" />
+    <BorderColor Left="Black" Right="Black" />
+    <BorderWidth Left="1pt" Right="1pt" />
+  </Style>
+  <DataSources>
+    <SqlDataSource QueryDesignerState="null" ParameterValues="null" ConnectionString="SelfRegConn" SelectCommand="SELECT&#xD;&#xA;&#x9;srid.self_reg_inv_dtl_id&#xD;&#xA;&#x9;, srft.self_reg_form_typ_code&#xD;&#xA;&#x9;, srid.description&#xD;&#xA;&#x9;, srid.self_reg_inv_hdr_id&#xD;&#xA;&#x9;, srih.group_logo&#xD;&#xA;FROM &#xD;&#xA;&#x9;selfregowner.self_reg_invite_details &#x9;srid&#xD;&#xA;&#x9;JOIN selfregowner.self_reg_form_types &#x9;srft ON ( srid.self_reg_form_typ_id = srft.self_reg_form_typ_id )&#xD;&#xA;&#x9;JOIN selfregowner.self_reg_invite_hdrs &#x9;srih ON ( srid.self_reg_inv_hdr_id = srih.self_reg_inv_hdr_id )&#xD;&#xA;WHERE&#xD;&#xA;&#x9;srid.self_reg_inv_dtl_id = :P_SELF_REG_INV_DTL_ID&#xD;&#xA;ORDER BY&#xD;&#xA;&#x9;srid.display_order&#xD;&#xA;&#x9;" Name="sdsOnboardItems">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="P_SELF_REG_INV_DTL_ID">
+          <Value>
+            <String>= Parameters.P_SELF_REG_INV_DTL_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ParameterValues="null" ConnectionString="SelfRegConn" SelectCommand="SELECT&#xD;&#xA;                p.description                                          panel_desc&#xD;&#xA;                , s.description                                          section_desc&#xD;&#xA;    &#x9;&#x9;, q.CUST_FORM_QUES_ID&#xD;&#xA;                , q.question_number&#xD;&#xA;                , q.question_text&#xD;&#xA;                , NVL2(a.answer_text, a.answer_text, (select listagg(answer_selection_text, ',')WITHIN GROUP (ORDER BY answer_selection_text) from selfregowner.self_reg_cf_ans_selections where SELF_REG_CF_ANS_ID = a.self_reg_cf_ans_id))    answer_text&#xD;&#xA;                , a.detailed_answer_text               &#xD;&#xA;    &#x9;&#x9;, a.self_Reg_cf_ans_id&#xD;&#xA;&#x9;&#x9;,q.answer_type&#xD;&#xA;FROM&#xD;&#xA;                selfregowner.self_reg_invite_details         d&#xD;&#xA;                JOIN selfregowner.self_reg_form_types        srft ON    ( d.self_reg_form_typ_id = srft.self_reg_form_typ_id )&#xD;&#xA;                LEFT JOIN selfregowner.self_reg_cf_panels    p    ON    ( d.cust_form_id  = p.cust_form_id AND d.self_reg_inv_dtl_id = p.self_reg_inv_dtl_id )&#xD;&#xA;                JOIN selfregowner.self_reg_cf_sections       s    ON    ( ( d.cust_form_id = s.cust_form_id AND d.self_reg_inv_dtl_id = s.self_reg_inv_dtl_id ) OR ( p.cust_form_panel_id = s.cust_form_panel_id  AND p.self_reg_inv_dtl_id = s.self_reg_inv_dtl_id ))&#xD;&#xA;                JOIN selfregowner.self_reg_cf_questions      q    ON    ( s.cust_form_sec_id = q.cust_form_sec_id AND s.self_reg_inv_dtl_id = q.self_reg_inv_dtl_id   )&#xD;&#xA;                LEFT JOIN selfregowner.self_reg_cf_answers   a    ON    ( q.cust_form_ques_id = a.cust_form_ques_id AND q.self_reg_inv_dtl_id = a.self_reg_inv_dtl_id   )&#xD;&#xA;WHERE&#xD;&#xA;                d.self_reg_inv_dtl_id = :P_SELF_REG_INV_DTL_ID&#xD;&#xA;ORDER BY&#xD;&#xA;&#x9;p.display_seq&#xD;&#xA;&#x9;, s.display_seq&#xD;&#xA;&#x9;, q.display_seq&#xD;&#xA;&#x9;" Name="sdsCustomForm">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="P_SELF_REG_INV_DTL_ID">
+          <Value>
+            <String>= Parameters.P_SELF_REG_INV_DTL_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <PageHeaderSection Height="1.4in" Name="pfsInvitationDataHdr">
+      <Style Visible="True" />
+      <Items>
+        <TextBox Width="3.986in" Height="0.3in" Left="2.3in" Top="0.5in" Value="NEW HIRE REGISTRATION" Name="tbNewReg">
+          <Style BackgroundColor="White" Color="Black" TextAlign="Center" VerticalAlign="Middle">
+            <Font Size="14pt" Bold="True" Italic="False" />
+          </Style>
+        </TextBox>
+        <TextBox Width="0.5in" Height="0.2in" Left="6.9in" Top="1.1in" Value="Ref# :" Name="tbRef#Hdr" />
+        <TextBox Width="0.722in" Height="0.2in" Left="7.4in" Top="1.1in" Value="= Fields.SELF_REG_INV_HDR_ID" Name="tbRef#" />
+        <PictureBox Width="1.148in" Height="0.9in" Left="0.9in" Top="0.3in" Sizing="Stretch" Name="pbGrpLogo">
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIF(Fields.GROUP_LOGO is Nothing, False, True)" />
+            <Binding Path="Value" Expression="=IIF(Fields.GROUP_LOGO is Nothing Or Fields.GROUP_LOGO.Length = 0, Null, Fields.GROUP_LOGO)" />
+          </Bindings>
+        </PictureBox>
+      </Items>
+    </PageHeaderSection>
+    <DetailSection CanShrink="True" PageBreak="None" KeepTogether="False" Height="1.6in" Name="dsInvitationDataHdr">
+      <Style>
+        <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+      </Style>
+      <Items>
+        <Panel Width="7.638in" Height="1.5in" Left="0.3in" Top="0in" CanShrink="True" KeepTogether="False" Name="pnlCustomForm">
+          <Style Visible="True" />
+          <Items>
+            <TextBox Width="7.391in" Height="0.23in" Left="0.077in" Top="0in" Value="= Fields.DESCRIPTION" Name="tbCustomForm">
+              <Style Visible="True" BackgroundColor="Black" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                <Font Size="11pt" Bold="True" />
+                <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+                <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+              </Style>
+            </TextBox>
+            <Table DataSourceName="sdsCustomForm" Width="7.284in" Height="1.003in" Left="0.193in" Top="0.297in" NoDataMessage="=' No Records to Display '" Name="pnlCustom">
+              <Body>
+                <Cells>
+                  <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="0.273cm" Height="0.252in" Left="0in" Top="0in" CanShrink="True" Name="textBox2" StyleName="">
+                        <Style>
+                          <Font Name="Segoe UI" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="0.273cm" Height="0.252in" Left="0in" Top="0in" Name="textBox47" StyleName="" />
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="2" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="0.273cm" Height="47.9px" Left="0in" Top="0in" Name="textBox44" StyleName="">
+                        <Style VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <Padding Top="5px" Bottom="5px" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                </Cells>
+                <Columns>
+                  <Column Width="0.273cm" />
+                </Columns>
+                <Rows>
+                  <Row Height="0.252in" />
+                  <Row Height="0.252in" />
+                  <Row Height="47.9px" />
+                </Rows>
+              </Body>
+              <Corner />
+              <RowGroups>
+                <TableGroup Name="rowGroup">
+                  <ChildGroups>
+                    <TableGroup Name="group7">
+                      <ChildGroups>
+                        <TableGroup Name="group3">
+                          <ReportItem>
+                            <TextBox Width="7.177in" Height="0.252in" Left="0in" Top="0in" Value="= Fields.PANEL_DESC" CanGrow="True" CanShrink="True" Name="tbPanel" StyleName="">
+                              <Style BackgroundColor="ActiveBorder" Color="Black" TextAlign="Left" VerticalAlign="Middle">
+                                <Font Name="Segoe UI" Size="10pt" Bold="True" />
+                                <Padding Left="0.1in" Top="0.1in" Bottom="0.1in" />
+                              </Style>
+                              <ConditionalFormatting>
+                                <FormattingRule>
+                                  <Filters>
+                                    <Filter Expression="= Count(Fields.ANSWER_TEXT)" Operator="Equal" Value="0" />
+                                  </Filters>
+                                </FormattingRule>
+                              </ConditionalFormatting>
+                              <Bindings>
+                                <Binding Path="Visible" Expression="=IIF(Fields.PANEL_DESC is Nothing, False,True)" />
+                              </Bindings>
+                            </TextBox>
+                          </ReportItem>
+                          <ChildGroups>
+                            <TableGroup Name="group4">
+                              <ChildGroups>
+                                <TableGroup Name="group5" />
+                              </ChildGroups>
+                            </TableGroup>
+                          </ChildGroups>
+                        </TableGroup>
+                        <TableGroup Name="group8">
+                          <ChildGroups>
+                            <TableGroup Name="group18">
+                              <ChildGroups>
+                                <TableGroup Name="group9">
+                                  <ReportItem>
+                                    <TextBox Width="7.177in" Height="0.252in" Left="0in" Top="0in" Value="= Fields.SECTION_DESC" CanShrink="True" Name="tbSection" StyleName="">
+                                      <Style BackgroundColor="LightGray" TextAlign="Left" VerticalAlign="Middle">
+                                        <Font Size="10pt" Bold="True" />
+                                        <Padding Left="0.1in" Top="0.1in" Bottom="0.1in" />
+                                      </Style>
+                                      <Bindings>
+                                        <Binding Path="Visible" Expression="=IIF(Fields.SECTION_DESC is Nothing, False, True)" />
+                                      </Bindings>
+                                    </TextBox>
+                                  </ReportItem>
+                                  <ChildGroups>
+                                    <TableGroup Name="group13">
+                                      <ChildGroups>
+                                        <TableGroup Name="group15" />
+                                      </ChildGroups>
+                                    </TableGroup>
+                                  </ChildGroups>
+                                </TableGroup>
+                                <TableGroup Name="rowGroup2">
+                                  <ChildGroups>
+                                    <TableGroup Name="group30">
+                                      <ReportItem>
+                                        <TextBox Width="0.638in" Height="47.9px" Left="0in" Top="0in" Value="= Fields.QUESTION_NUMBER" Name="tbQuesNum" StyleName="">
+                                          <Style VerticalAlign="Top">
+                                            <Font Size="8pt" />
+                                            <Padding Left="0.1in" Top="9pt" Bottom="5px" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                      <ChildGroups>
+                                        <TableGroup Name="group32">
+                                          <ReportItem>
+                                            <HtmlTextBox Width="3.27in" Height="47.9px" Left="0in" Top="0in" Value="{Fields.QUESTION_TEXT}" Name="htbQuesText" StyleName="">
+                                              <Style VerticalAlign="Top">
+                                                <Font Name="Arial" Size="9pt" />
+                                                <Padding Left="2pt" Top="9pt" Bottom="5px" />
+                                              </Style>
+                                            </HtmlTextBox>
+                                          </ReportItem>
+                                          <ChildGroups>
+                                            <TableGroup Name="group33">
+                                              <ReportItem>
+                                                <Panel Width="3.269in" Height="47.9px" Left="0in" Top="0in" Name="pnlAnswers" StyleName="">
+                                                  <Style VerticalAlign="Middle">
+                                                    <Font Name="Arial" Size="9pt" />
+                                                    <Padding Left="10px" Top="0px" Bottom="0px" />
+                                                  </Style>
+                                                  <Items>
+                                                    <TextBox Width="1.595in" Height="0.399in" Left="0in" Top="0in" Value="= Fields.ANSWER_TEXT" CanShrink="True" Name="tbAnswerText">
+                                                      <Style VerticalAlign="Top">
+                                                        <Font Bold="True" />
+                                                        <Padding Top="9pt" />
+                                                      </Style>
+                                                      <Bindings>
+                                                        <Binding Path="Visible" Expression="= iif(Fields.ANSWER_TYPE = 'SIGNATURE', False, True )" />
+                                                      </Bindings>
+                                                    </TextBox>
+                                                    <PictureBox Width="1.49in" Height="0.399in" Left="1.595in" Top="0in" Sizing="Stretch" Name="pbSign">
+                                                      <Style TextAlign="Left" VerticalAlign="Middle">
+                                                        <Font Size="16pt" Bold="True" />
+                                                        <Padding Top="2.5pt" />
+                                                      </Style>
+                                                      <Bindings>
+                                                        <Binding Path="Visible" Expression="= iif(Fields.ANSWER_TYPE = 'SIGNATURE', True,  False )" />
+                                                        <Binding Path="Value" Expression="=IIF(Fields.ANSWER_TYPE='SIGNATURE', Fields.ANSWER_TEXT, Null)" />
+                                                      </Bindings>
+                                                    </PictureBox>
+                                                    <TextBox Width="2.865in" Height="0.1in" Left="0in" Top="0.399in" Value="= Fields.DETAILED_ANSWER_TEXT" CanShrink="True" Name="tbDetailText">
+                                                      <Style Visible="True" VerticalAlign="Bottom">
+                                                        <Font Bold="True" />
+                                                      </Style>
+                                                      <Bindings>
+                                                        <Binding Path="Visible" Expression="=IIF(Fields.DETAILED_ANSWER_TEXT is Nothing, False, True)" />
+                                                        <Binding Path="Value" Expression="=IIF(Fields.DETAILED_ANSWER_TEXT is Nothing Or Fields.DETAILED_ANSWER_TEXT.Length = 0, Null, Fields.DETAILED_ANSWER_TEXT)" />
+                                                      </Bindings>
+                                                    </TextBox>
+                                                  </Items>
+                                                </Panel>
+                                              </ReportItem>
+                                              <ChildGroups>
+                                                <TableGroup Name="group34">
+                                                  <ChildGroups>
+                                                    <TableGroup Name="group35" />
+                                                  </ChildGroups>
+                                                </TableGroup>
+                                              </ChildGroups>
+                                            </TableGroup>
+                                          </ChildGroups>
+                                        </TableGroup>
+                                      </ChildGroups>
+                                    </TableGroup>
+                                  </ChildGroups>
+                                  <Groupings>
+                                    <Grouping Expression="= Fields.CUST_FORM_QUES_ID" />
+                                  </Groupings>
+                                </TableGroup>
+                              </ChildGroups>
+                              <Groupings>
+                                <Grouping Expression="= Fields.SECTION_DESC" />
+                              </Groupings>
+                            </TableGroup>
+                          </ChildGroups>
+                        </TableGroup>
+                      </ChildGroups>
+                      <Groupings>
+                        <Grouping Expression="= Fields.PANEL_DESC" />
+                      </Groupings>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </RowGroups>
+              <ColumnGroups>
+                <TableGroup Name="tableGroup" />
+              </ColumnGroups>
+              <NoDataStyle TextAlign="Center" />
+            </Table>
+          </Items>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIf(Fields.SELF_REG_FORM_TYP_CODE = 'CUSTOMFORMS', True, False)" />
+          </Bindings>
+        </Panel>
+      </Items>
+    </DetailSection>
+    <PageFooterSection Height="0.435in" Name="pfsInvitationData">
+      <Items>
+        <Shape Width="7.35in" Height="0.05in" Left="0.4in" Top="0in" Name="HLine">
+          <Style>
+            <Font Bold="True" />
+          </Style>
+          <ShapeType>
+            <LineShape Direction="EW" />
+          </ShapeType>
+        </Shape>
+        <TextBox Width="2.58in" Height="0.2in" Left="0.4in" Top="0.117in" Value="= Now()" Format="{0:D}" Name="tbDateFtr">
+          <Style TextAlign="Left" VerticalAlign="Middle">
+            <Font Name="Arial" Bold="False" />
+          </Style>
+        </TextBox>
+        <TextBox Width="2.5in" Height="0.2in" Left="5.2in" Top="0.117in" Value="='Page ' + PageNumber + ' of ' + PageCount" Name="tbPageIndexFtr">
+          <Style TextAlign="Right" VerticalAlign="Middle">
+            <Font Name="Arial" Bold="False" />
+          </Style>
+        </TextBox>
+      </Items>
+    </PageFooterSection>
+  </Items>
+  <PageSettings PaperKind="Letter" Landscape="False" ColumnCount="1" ColumnSpacing="0in" ContinuousPaper="False">
+    <Margins>
+      <MarginsU Left="0in" Right="0in" Top="0in" Bottom="0.3in" />
+    </Margins>
+  </PageSettings>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <ReportParameters>
+    <ReportParameter Name="P_SELF_REG_INV_DTL_ID" Type="Integer">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

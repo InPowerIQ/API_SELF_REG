@@ -1,0 +1,1105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report Width="7.7in" Name="i-9 form" Zoom="1.5" xmlns="http://schemas.telerik.com/reporting/2020/2.0">
+  <Style>
+    <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+  </Style>
+  <DataSources>
+    <SqlDataSource QueryDesignerState="null" ParameterValues="null" ConnectionString="SelfRegConn" SelectCommand="WITH answer_list AS&#xD;&#xA;&#x9;(&#xD;&#xA;&#x9;SELECT&#xD;&#xA;&#x9;&#x9;q.display_seq&#xD;&#xA;&#x9;&#x9;, a.answer_text&#xD;&#xA;&#x9;&#x9;, p.display_seq&#x9;&#x9;answer_selection&#xD;&#xA;&#x9;&#x9;, p.description &#x9;description&#xD;&#xA;&#x9;FROM&#xD;&#xA;&#x9;&#x9;selfregowner.self_reg_invite_details&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;d&#xD;&#xA;&#x9;&#x9;JOIN selfregowner.self_reg_cf_questions&#x9;&#x9;&#x9;&#x9;&#x9;q&#x9;ON&#x9;( d.self_reg_inv_dtl_id = q.self_reg_inv_dtl_id )&#xD;&#xA;&#x9;&#x9;LEFT JOIN selfregowner.self_reg_cf_answers&#x9;&#x9;&#x9;&#x9;&#x9;a&#x9;ON&#x9;( d.self_reg_inv_dtl_id = a.self_reg_inv_dtl_id AND q.cust_form_ques_id = a.cust_form_ques_id )&#xD;&#xA;&#x9;&#x9;LEFT JOIN selfregowner.self_reg_cf_ans_selections&#x9;&#x9;&#x9;&#x9;s&#x9;ON&#x9;( a.self_reg_inv_dtl_id = s.self_reg_inv_dtl_id AND a.self_reg_cf_ans_id = s.self_reg_cf_ans_id )&#xD;&#xA;&#x9;&#x9;LEFT JOIN selfregowner.self_reg_cf_pot_answers&#x9;&#x9;&#x9;&#x9;p&#x9;ON&#x9;( s.self_reg_inv_dtl_id = p.self_reg_inv_dtl_id AND s.cust_pot_ans_id = p.cust_pot_ans_id )&#xD;&#xA;&#x9;WHERE&#xD;&#xA;&#x9;&#x9;d.self_reg_inv_dtl_id = :P_SELF_REG_INV_DTL_ID&#xD;&#xA;&#x9;ORDER BY&#xD;&#xA;&#x9;&#x9;1&#xD;&#xA;&#x9;)&#xD;&#xA;/*, list as&#xD;&#xA;    (&#xD;&#xA;        SELECT&#xD;&#xA;            description &#xD;&#xA;        FROM&#xD;&#xA;            answer_list &#xD;&#xA;        WHERE&#xD;&#xA;            (&#xD;&#xA;                ( description = 'USCIS A-Number' AND answer_selection = 5 AND display_seq = 16  )&#xD;&#xA;                 OR ( description = 'Form l-94 Admission Number' and answer_selection = 6 AND display_seq = 16  )&#xD;&#xA;                 OR ( description = 'Foreign Passport Number and Country of lssuance' and answer_selection = 7 AND display_seq = 16 )&#xD;&#xA;            )&#xD;&#xA;) */&#xD;&#xA;SELECT&#xD;&#xA;&#x9;( SELECT answer_text FROM answer_list WHERE display_seq = 1 )&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;col_01&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 2 )&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;col_02&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 3 )&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;col_03&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 4 )&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;col_04&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 5 )&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;col_05&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 6 )&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;col_06&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 7 )&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;col_07&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 8 )&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;col_08&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 9 )&#x9;&#x9;&#x9;&#x9;&#x9;&#x9;col_09&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 10 )&#x9;&#x9;&#x9;&#x9;&#x9;col_10&#xD;&#xA;        , ( SELECT SUBSTR(answer_text, 1, 3) || NVL2(answer_text, '-', '') || SUBSTR(answer_text, 4, 2) || NVL2(answer_text, '-', '') || SUBSTR(answer_text, 6, LENGTH(answer_text)) FROM answer_list WHERE display_seq = 11 ) col_11&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 12 )&#x9;&#x9;&#x9;&#x9;&#x9;col_12&#xD;&#xA;&#x9;, ( SELECT SUBSTR(answer_text,1,3)|| NVL2(answer_text, '-', '') ||substr(answer_text,4,3)|| NVL2(answer_text, '-', '') ||substr(answer_text,7,4) FROM answer_list WHERE display_seq = 13 )&#x9;&#x9;&#x9;&#x9;&#x9;col_13&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 14 )&#x9;&#x9;&#x9;&#x9;&#x9;col_14&#xD;&#xA;&#x9;, ( SELECT 'X' FROM answer_list WHERE display_seq = 15 and answer_selection = 1 )&#x9;&#x9;&#x9;col_15A&#xD;&#xA;&#x9;, ( SELECT 'X' FROM answer_list WHERE display_seq = 15 and answer_selection = 2 )&#x9;&#x9;&#x9;col_15B&#xD;&#xA;&#x9;, ( SELECT 'X' FROM answer_list WHERE display_seq = 15 and answer_selection = 3 )&#x9;&#x9;&#x9;col_15C&#xD;&#xA;&#x9;, ( SELECT 'X' FROM answer_list WHERE display_seq = 15 and answer_selection = 4 )&#x9;&#x9;&#x9;col_15D&#xD;&#xA;&#x9;--, ( SELECT answer_text FROM answer_list WHERE display_seq = 16 )&#x9;&#x9;&#x9;&#x9;&#x9;col_16&#xD;&#xA;&#x9;--, ( SELECT answer_text FROM answer_list WHERE display_seq = 17 )&#x9;&#x9;&#x9;&#x9;&#x9;col_17&#xD;&#xA;&#x9;--, ( SELECT answer_text FROM answer_list WHERE display_seq = 18 )&#x9;&#x9;&#x9;&#x9;&#x9;col_18&#xD;&#xA;&#x9;--, ( SELECT answer_text FROM answer_list WHERE display_seq = 19 )&#x9;&#x9;&#x9;&#x9;&#x9;col_19&#xD;&#xA;&#x9;--, ( SELECT DECODE(l.description , 'USCIS A-Number', al.answer_text) from list l JOIN answer_list al ON (1=1) WHERE display_seq = 17 )   &#x9;&#x9;&#x9;&#x9;&#x9; usics_17&#xD;&#xA;    &#x9;--, ( SELECT DECODE(l.description , 'Form l-94 Admission Number', al.answer_text) FROM list l JOIN answer_list al ON (1=1) where display_seq = 17 )  &#x9;&#x9;&#x9;&#x9; form_17&#xD;&#xA;        --, ( SELECT DECODE(l.description , 'Foreign Passport Number and Country of lssuance', al.answer_text) FROM list l JOIN answer_list al ON (1=1) where display_seq = 17 )      pass_17&#xD;&#xA;        , ( SELECT answer_text FROM answer_list WHERE display_seq = 16 )&#x9;&#x9;&#x9;&#x9;&#x9;col_16&#xD;&#xA;        , ( SELECT answer_text FROM answer_list WHERE display_seq = 17 )&#x9;&#x9;&#x9;&#x9;&#x9;col_uscis_17   &#x9;&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 18 )&#x9;&#x9;&#x9;&#x9;&#x9;col_form_18 &#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 19 )&#x9;&#x9;&#x9;&#x9;&#x9;col_pass_19   &#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 20 )&#x9;&#x9;&#x9;&#x9;&#x9;col_20   -- sign&#xD;&#xA;    &#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 21 )&#x9;&#x9;&#x9;&#x9;&#x9;col_21 &#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 22 )&#x9;&#x9;&#x9;&#x9;&#x9;col_22&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 23 )&#x9;&#x9;&#x9;&#x9;&#x9;col_23&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 24 )&#x9;&#x9;&#x9;&#x9;&#x9;col_24&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 25 )&#x9;&#x9;&#x9;&#x9;&#x9;col_25&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 26 )&#x9;&#x9;&#x9;&#x9;&#x9;col_26&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 27 )&#x9;&#x9;&#x9;&#x9;&#x9;col_27&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 28 )&#x9;&#x9;&#x9;&#x9;&#x9;col_28&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 29 )&#x9;&#x9;&#x9;&#x9;&#x9;col_29&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 30 )&#x9;&#x9;&#x9;&#x9;&#x9;col_30&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 31 )&#x9;&#x9;&#x9;&#x9;&#x9;col_31&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 32 )&#x9;&#x9;&#x9;&#x9;&#x9;col_32&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 33 )&#x9;&#x9;&#x9;&#x9;&#x9;col_33&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 34 )&#x9;&#x9;&#x9;&#x9;&#x9;col_34&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 35 )&#x9;&#x9;&#x9;&#x9;&#x9;col_35&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 36 )&#x9;&#x9;&#x9;&#x9;&#x9;col_36&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 37 )&#x9;&#x9;&#x9;&#x9;&#x9;col_37&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 38 )&#x9;&#x9;&#x9;&#x9;&#x9;col_38&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 39 )&#x9;&#x9;&#x9;&#x9;&#x9;col_39&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 40 )&#x9;&#x9;&#x9;&#x9;&#x9;col_40&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 41 )&#x9;&#x9;&#x9;&#x9;&#x9;col_41&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 42 )&#x9;&#x9;&#x9;&#x9;&#x9;col_42&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 43 )&#x9;&#x9;&#x9;&#x9;&#x9;col_43&#xD;&#xA;   &#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 44 )&#x9;&#x9;&#x9;&#x9;&#x9;col_44&#xD;&#xA;&#x9;, ( SELECT 'X' FROM answer_list WHERE display_seq = 45 and answer_selection = 8 )&#x9;&#x9;&#x9;col_45&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 46 )&#x9;&#x9;&#x9;&#x9;&#x9;col_46&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 47 )&#x9;&#x9;&#x9;&#x9;&#x9;col_47&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 48 )&#x9;&#x9;&#x9;&#x9;&#x9;col_48&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 49 )&#x9;&#x9;&#x9;&#x9;&#x9;col_49    --sign&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 50 )&#x9;&#x9;&#x9;&#x9;&#x9;col_50&#xD;&#xA;&#x9;, ( SELECT answer_text FROM answer_list WHERE display_seq = 51 )&#x9;&#x9;&#x9;&#x9;&#x9;col_51&#xD;&#xA;    , ( SELECT answer_text FROM answer_list WHERE display_seq = 52 )&#x9;&#x9;&#x9;&#x9;&#x9;col_52&#xD;&#xA;FROM&#xD;&#xA;&#x9;DUAL" Name="sdsFormI9">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="P_SELF_REG_INV_DTL_ID">
+          <Value>
+            <String>= Parameters.P_SELF_REG_INV_DTL_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <DetailSection CanShrink="True" KeepTogether="False" Height="9.7in" Name="dsI-9">
+      <Items>
+        <Table DataSourceName="sdsFormI9" Width="7.7in" Height="9.66in" Left="0in" Top="0in" Name="tbForm">
+          <Body>
+            <Cells>
+              <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                <ReportItem>
+                  <TextBox Width="739.2px" Height="0.135in" Left="1.1in" Top="3.45in" Value="For reverification or rehire, complete Supplement B, Reverification and Rehire on Page 4." Name="tbVerification">
+                    <Style TextAlign="Center" VerticalAlign="Bottom">
+                      <Font Size="7pt" Bold="True" />
+                    </Style>
+                  </TextBox>
+                </ReportItem>
+              </TableCell>
+            </Cells>
+            <Columns>
+              <Column Width="739.2px" />
+            </Columns>
+            <Rows>
+              <Row Height="0.135in" />
+            </Rows>
+          </Body>
+          <Corner />
+          <RowGroups>
+            <TableGroup Name="detailTableGroup">
+              <Groupings>
+                <Grouping />
+              </Groupings>
+            </TableGroup>
+          </RowGroups>
+          <ColumnGroups>
+            <TableGroup Name="tableGroup">
+              <ReportItem>
+                <Panel Width="739.2px" Height="117.71px" Left="0in" Top="0in" Name="panel2">
+                  <Items>
+                    <PictureBox Image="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" Width="0.8in" Height="0.688in" Left="0.1in" Top="0.126in" Sizing="Stretch" MimeType="image/png" Name="pbEmpVerifyLogo">
+                      <Style Visible="True" />
+                    </PictureBox>
+                    <TextBox Width="7.7in" Height="0.2in" Left="0in" Top="0.926in" Value="textBox8" Name="tbShade">
+                      <Style BackgroundColor="Black" />
+                    </TextBox>
+                    <Shape Width="7.7in" Height="0.052in" Left="0in" Top="1.126in" Name="shape1">
+                      <Style BackgroundColor="Black" />
+                      <ShapeType>
+                        <LineShape Direction="EW" />
+                      </ShapeType>
+                    </Shape>
+                    <TextBox Width="1.6in" Height="0.2in" Left="5.74in" Top="0.09in" Value="USCIS" Name="tbUSCIS">
+                      <Style TextAlign="Center" VerticalAlign="Middle">
+                        <Font Bold="True" />
+                      </Style>
+                    </TextBox>
+                    <TextBox Width="1.6in" Height="0.2in" Left="5.74in" Top="0.29in" Value="Form I-9" Name="tbFormI-9">
+                      <Style TextAlign="Center">
+                        <Font Bold="True" />
+                      </Style>
+                    </TextBox>
+                    <TextBox Width="1.6in" Height="0.2in" Left="5.74in" Top="0.49in" Value="OMB NO.1615-0047" Name="textBox6">
+                      <Style TextAlign="Center">
+                        <Font Bold="False" />
+                      </Style>
+                    </TextBox>
+                    <TextBox Width="1.6in" Height="0.2in" Left="5.74in" Top="0.69in" Value="Expires 07/31/2026" Name="tbdate">
+                      <Style TextAlign="Center">
+                        <Font Bold="False" />
+                      </Style>
+                    </TextBox>
+                    <TextBox Width="4.1in" Height="0.2in" Left="1.3in" Top="0.526in" Value="U.S. Citizenship and Immigration Services" Name="tbU.S CitizenshipandImmigrationServices">
+                      <Style TextAlign="Center" />
+                    </TextBox>
+                    <TextBox Width="4.1in" Height="0.2in" Left="1.3in" Top="0.061in" Value="Employment Eligibility Verification" Name="tbEmployment Eligibility Verification">
+                      <Style TextAlign="Center" VerticalAlign="Middle">
+                        <Font Size="16pt" Bold="True" />
+                      </Style>
+                    </TextBox>
+                    <TextBox Width="4.1in" Height="0.2in" Left="1.3in" Top="0.29in" Value="Department of Homeland Security" Name="tbDepartmentofHomelandSecurity">
+                      <Style TextAlign="Center" VerticalAlign="Top">
+                        <Font Size="12pt" Bold="True" />
+                      </Style>
+                    </TextBox>
+                  </Items>
+                </Panel>
+              </ReportItem>
+              <ChildGroups>
+                <TableGroup Name="group12">
+                  <ReportItem>
+                    <TextBox Width="739.2px" Height="73.18px" Left="0in" Top="0in" Value="START HERE: Employers must ensure the form instructions are available to employees when completing this form. Employers are liable for failing to comply with the requirements for completing this form. See below and the lnstructions.&#xD;&#xA;&#xD;&#xA;ANTI-DISCRIMINATION NOTICE: All employees can choose which acceptable documentation to present for Form l-9. Employers cannot ask employees for documentation to verify information in Section 1, or specify which acceptable documentation employees must present for Section 2 or Supplement B, Reverification and Rehire. Treating employees differently based on their citizenship, immigration status, or national origin may be illegal.&#xD;&#xA;" Name="tbStartHere" StyleName="">
+                      <Style>
+                        <Font Size="7pt" Bold="True" Underline="False" />
+                        <Padding Left="0.4pt" Top="0.4pt" Bottom="0.4pt" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group7">
+                      <ReportItem>
+                        <TextBox Width="739.2px" Height="19.26px" Left="3.9in" Top="3.5in" Value="Section 1. Employee Information and Attestation: Employee must complete and sign Section 1 of Form I-9 no later than the first day of employment, but not before accepting a job offer." Name="tbSection1" StyleName="">
+                          <Style VerticalAlign="Middle">
+                            <Font Size="7pt" Bold="True" />
+                            <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                            <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                            <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                            <Padding Left="0.05in" Right="0.05in" Top="0.05in" Bottom="0.05in" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group2">
+                          <ReportItem>
+                            <Panel Width="739.2px" Height="315.3px" Left="3.2in" Top="0.8in" Name="panel1" StyleName="">
+                              <Items>
+                                <TextBox Width="1.9in" Height="0.17in" Left="0in" Top="0in" Value="Last Name (Family Name)" Name="tbLastNameHdr">
+                                  <Style TextAlign="Center">
+                                    <Font Size="7.5pt" />
+                                    <BorderStyle Top="None" Bottom="None" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0.08in" Top="0.05in" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="2.3in" Height="0.2in" Left="0in" Top="0.33in" Value="Address (Street Number and Name)" Name="tbAddressHdr">
+                                  <Style TextAlign="Center">
+                                    <Font Size="8pt" />
+                                    <BorderStyle Top="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0pt" Top="0.05in" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.9in" Height="0.16in" Left="0in" Top="0.17in" Value="= Fields.COL_01" Name="tbLastName">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                    <BorderStyle Top="None" Bottom="None" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0.08in" Right="0pt" Top="0pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.9in" Height="0.17in" Left="1.9in" Top="0in" Value="First Name (Given Name)" Name="tbFirstNameHdr">
+                                  <Style TextAlign="Center">
+                                    <Font Size="7.5pt" />
+                                    <BorderStyle Top="None" Left="Solid" Right="None" />
+                                    <BorderColor Top="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0pt" Top="0.05in" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.9in" Height="0.16in" Left="1.9in" Top="0.17in" Value="= Fields.COL_02" Name="tbFirstName">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                    <BorderStyle Top="None" Bottom="None" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0.08in" Right="0pt" Top="0pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="2.3in" Height="0.2in" Left="0in" Top="0.53in" Value="= Fields.COL_05" Name="tbAddress">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                    <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="1pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.5in" Height="0.17in" Left="3.8in" Top="0in" Value="Middle lnitial (if any)" Name="tbMiddleInitialHdr">
+                                  <Style TextAlign="Center">
+                                    <Font Size="7.5pt" />
+                                    <BorderStyle Top="None" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0in" Top="0.05in" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="2.4in" Height="0.17in" Left="5.3in" Top="0in" Value="Other Last Names Used (if any)" Name="tbOtherLastNames">
+                                  <Style TextAlign="Center">
+                                    <Font Size="7.5pt" />
+                                    <BorderStyle Top="None" Left="None" Right="Solid" />
+                                    <BorderColor Top="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0.08in" Top="0.05in" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.2in" Height="0.2in" Left="6.5in" Top="0.33in" Value="ZIP Code " Name="tbZipHdr">
+                                  <Style TextAlign="Center">
+                                    <Font Size="8pt" />
+                                    <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0pt" Top="0.05in" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="2.4in" Height="0.16in" Left="5.3in" Top="0.17in" Value="= Fields.COL_04" Name="tbOtherNames">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                    <BorderStyle Top="None" Bottom="None" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.7in" Height="0.2in" Left="3.6in" Top="0.33in" Value="City or Town" Name="tbCityHdr">
+                                  <Style TextAlign="Center">
+                                    <Font Size="8pt" />
+                                    <BorderStyle Top="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0pt" Top="0.05in" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.3in" Height="0.2in" Left="2.3in" Top="0.53in" Value="= Fields.COL_06" Name="tbAptNum">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                    <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="1pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.5in" Height="0.16in" Left="3.8in" Top="0.17in" Value="= Fields.COL_03" Name="tbMiddleInitial">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                    <BorderStyle Top="None" Bottom="None" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.3in" Height="0.2in" Left="2.3in" Top="0.33in" Value="Apt. Number (if any)" Name="tbAptNumHdr">
+                                  <Style TextAlign="Center">
+                                    <Font Size="8pt" />
+                                    <BorderStyle Top="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0pt" Top="0.05in" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.7in" Height="0.2in" Left="3.6in" Top="0.53in" Value="= Fields.COL_07" Name="tbCity">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                    <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="1pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.2in" Height="0.2in" Left="5.3in" Top="0.33in" Value="State" Name="tbStateHdr">
+                                  <Style TextAlign="Center">
+                                    <Font Size="8pt" />
+                                    <BorderStyle Top="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0pt" Top="0.05in" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.2in" Height="0.2in" Left="6.5in" Top="0.53in" Value="= Fields.COL_09" Name="tbZipCode">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                    <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="1pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.2in" Height="0.2in" Left="5.3in" Top="0.53in" Value="= Fields.COL_08" Name="tbState">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                    <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="1pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="2.15in" Height="0.2in" Left="3.55in" Top="0.73in" Value="Employee's Email Address" Name="tbEmailHdr">
+                                  <Style TextAlign="Center">
+                                    <Font Size="8pt" />
+                                    <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0.08in" Right="0pt" Top="0.05in" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.85in" Height="0.2in" Left="1.7in" Top="0.93in" Value="= Fields.COL_11" Name="textBox14">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                    <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.85in" Height="0.2in" Left="1.7in" Top="0.73in" Value="U.S. Social Security Number" Name="tbssnHdr">
+                                  <Style TextAlign="Center">
+                                    <Font Size="8pt" />
+                                    <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0.08in" Top="0.05in" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.7in" Height="0.2in" Left="0in" Top="0.93in" Value="= Fields.COL_10" Format="{0:MM-dd-yyyy}" Name="textBox17">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                    <BorderStyle Bottom="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.7in" Height="0.2in" Left="0in" Top="0.73in" Value="Date of Birth (mm/dd/yyyy)" Name="tbDOBHdr">
+                                  <Style TextAlign="Center">
+                                    <Font Size="8pt" />
+                                    <BorderStyle Top="Solid" Left="Solid" Right="None" />
+                                    <BorderColor Top="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0pt" Top="0.05in" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="2.15in" Height="0.2in" Left="3.55in" Top="0.93in" Value="= Fields.COL_12" Name="tbEmail">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                    <BorderStyle Bottom="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="2in" Height="0.2in" Left="5.7in" Top="0.73in" Value="Employee's Telephone Number" Name="tbTelephoneNumHdr">
+                                  <Style TextAlign="Center">
+                                    <Font Size="8pt" />
+                                    <BorderStyle Top="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0.08in" Top="0.05in" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="2.3in" Height="1.534in" Left="0in" Top="1.13in" Value="I am aware that federal law&#xD;&#xA;provides for imprisonment and/or&#xD;&#xA;fines for false statements, or the&#xD;&#xA;use of false documents, in&#xD;&#xA;connection with the completion of&#xD;&#xA;this form. I attest, under penalty&#xD;&#xA;of perjury, that this information,&#xD;&#xA;including my selection of the box&#xD;&#xA;attesting to my citizenship or&#xD;&#xA;immigration status, is true and&#xD;&#xA;correct" Name="tbfedralLaw">
+                                  <Style VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                    <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0.05in" Right="0.05in" Top="0.01in" Bottom="0.05in" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="2in" Height="0.2in" Left="5.7in" Top="0.93in" Value="= Fields.COL_13" Name="tbTelephoneNum">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="8pt" Bold="True" />
+                                    <BorderStyle Bottom="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Left="0in" Right="0pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="4.402in" Height="0.147in" Left="0in" Top="2.664in" Value="Signature of Employee" Name="tbSignature of EmployeeHdr">
+                                  <Style>
+                                    <Font Size="7pt" />
+                                    <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="None" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="1pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="3.298in" Height="0.147in" Left="4.402in" Top="2.664in" Value="Today's Date (mm/dd/yyyy)" Name="tbTodayDateHdr">
+                                  <Style>
+                                    <Font Size="7pt" />
+                                    <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="7.7in" Height="0.143in" Left="0in" Top="3.111in" Value="lf a preparer and/or translator assisted you in completing Section 1, that person MUST complete Preparer and/or Translator Certification on Page 3." Name="tbPreparerHdr">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="6.5pt" Bold="True" />
+                                    <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="1pt" Bottom="2.5pt" Left="0.5pt" Right="0.5pt" />
+                                  </Style>
+                                </TextBox>
+                                <PictureBox Width="4.402in" Height="0.3in" Left="0in" Top="2.811in" Sizing="Stretch" MimeType="" Name="pbSignature of Employee">
+                                  <Style>
+                                    <BorderStyle Bottom="Solid" Left="Solid" />
+                                    <BorderColor Bottom="Black" Left="Black" />
+                                    <BorderWidth Bottom="0.5pt" Left="0.5pt" />
+                                  </Style>
+                                  <Bindings>
+                                    <Binding Path="Value" Expression="= Fields.COL_20" />
+                                  </Bindings>
+                                </PictureBox>
+                                <TextBox Width="5.3in" Height="0.134in" Left="2.4in" Top="1.13in" Value="Check one of the following boxes to attest to your citizenship or immigration status (See page 2 and 3 of the instructions.):                                                                                                                                                                                                                                                            " Name="tbCheckOneHdr">
+                                  <Style>
+                                    <Font Size="7.5pt" />
+                                    <BorderStyle Right="Solid" />
+                                    <BorderColor Right="Black" />
+                                    <BorderWidth Right="0.5pt" />
+                                    <Padding Left="4pt" Top="0.05in" />
+                                  </Style>
+                                </TextBox>
+                                <CheckBox Width="5.26in" Height="0.153in" Left="2.44in" Top="1.264in" Text=" 1. A citizen of the United States" Name="cbAcitizenOfTheUnitedStates">
+                                  <CheckedImage>
+                                    <ImageSource Image="/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/wAARCAARABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDP/aU/Zh+Dnw+1rxp8evir8Abj4mfDa++OPjjRviL4psPG2s2WreGYv+EiuLeznjsoLqOB4FztYKu4nA4yCfO/G/7K3wk8X/sw2Px8+HH7P0vwr8C3PxZ8MaT8OtdvvGmsalqviOxOpCO6uJ7O4upYI42aMBQV3qQRzjcfoz4w/s7eNPEXx/vrH4i/smftAfFnwb4C+L3jHxlpOj6df6avhLxZ9v1ie5s7u5t5W3zBY2HyPlHVirKVZ1bzzxX+yP8AEiPw3rHg34V/sm/tGfD/AMJ+OPid4d8Zy6Fq2oadc+HvCxtbxZLlrOGN98YkU9MhVVAPuquAD+gOL7p/3j/M0q/c/Ef0oooA/9k=" />
+                                  </CheckedImage>
+                                  <Style VerticalAlign="Middle">
+                                    <Font Size="7pt" />
+                                    <BorderStyle Right="Solid" />
+                                    <BorderColor Right="Black" />
+                                    <BorderWidth Right="0.5pt" />
+                                  </Style>
+                                  <Value>
+                                    <String>= False</String>
+                                  </Value>
+                                  <FalseValue>
+                                    <String>= False</String>
+                                  </FalseValue>
+                                  <TrueValue>
+                                    <String>= True</String>
+                                  </TrueValue>
+                                  <Bindings>
+                                    <Binding Path="Value" Expression="=IIF(Fields.COL_15A='X',True, False)" />
+                                  </Bindings>
+                                </CheckBox>
+                                <TextBox Width="0.208in" Height="0.156in" Left="3.7in" Top="2.24in" Value="OR" Name="tbOR1">
+                                  <Style>
+                                    <Font Size="7pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="2.121in" Height="0.155in" Left="5.579in" Top="2.341in" Value="= Fields.COL_PASS_19" Name="tbForeignPassportNumberandCountryoflssuance">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="6pt" Bold="True" />
+                                    <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                                    <BorderColor Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.2in" Height="0.155in" Left="4in" Top="2.341in" Value="= Fields.COL_FORM_18" Name="tbForml-94 Admission Number">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="6pt" Bold="True" />
+                                    <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                                    <BorderColor Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.2in" Height="0.14in" Left="2.4in" Top="2.356in" Value="= Fields.COL_USCIS_17" Name="tbUSCIS A-Number">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="6pt" Bold="True" />
+                                    <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.2in" Height="0.198in" Left="4in" Top="2.139in" Value="Form l-94 Admission Number" Name="tbForml-94 Admission NumberHdr">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="6pt" />
+                                    <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="1.2in" Height="0.217in" Left="2.4in" Top="2.139in" Value="USCIS A-Number" Name="tbUSCIS A-NumberHdr">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="6pt" />
+                                    <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                    <Padding Top="0.1pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="2.121in" Height="0.202in" Left="5.579in" Top="2.139in" Value="Foreign Passport Number and Country of lssuance" Name="tbForeignPassportNumberandCountryoflssuanceHdr">
+                                  <Style TextAlign="Center" VerticalAlign="Middle">
+                                    <Font Size="6pt" />
+                                    <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                                    <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="5.3in" Height="0.14in" Left="2.4in" Top="1.992in" Value="lf you check ltem Number 4, enter one of these:" Name="tblfyoucheckltemNumber4., enter one of these ">
+                                  <Style VerticalAlign="Middle">
+                                    <Font Size="7pt" />
+                                    <BorderStyle Right="Solid" />
+                                    <BorderColor Right="Black" />
+                                    <BorderWidth Right="0.5pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="0.221in" Height="0.156in" Left="5.279in" Top="2.208in" Value="OR" Name="textBox51">
+                                  <Style>
+                                    <Font Size="7pt" />
+                                  </Style>
+                                </TextBox>
+                                <TextBox Width="3.298in" Height="0.3in" Left="4.402in" Top="2.811in" Value="= Fields.COL_21" Format="{0:MM-dd-yyyy}" Name="tbTodayDate">
+                                  <Style>
+                                    <Font Size="8pt" Bold="True" />
+                                    <BorderStyle Bottom="Solid" Left="Solid" Right="Solid" />
+                                    <BorderColor Bottom="Black" Left="Black" Right="Black" />
+                                    <BorderWidth Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                  </Style>
+                                </TextBox>
+                                <CheckBox Width="5.26in" Height="0.221in" Left="2.44in" Top="1.417in" Text=" 2. A noncitizen national of the United States (See lnstructions.)" Name="chAnoncitize nationaloftheUnitedStates(See lnstructions.)">
+                                  <CheckedImage>
+                                    <ImageSource Image="/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/wAARCAARABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDP/aU/Zh+Dnw+1rxp8evir8Abj4mfDa++OPjjRviL4psPG2s2WreGYv+EiuLeznjsoLqOB4FztYKu4nA4yCfO/G/7K3wk8X/sw2Px8+HH7P0vwr8C3PxZ8MaT8OtdvvGmsalqviOxOpCO6uJ7O4upYI42aMBQV3qQRzjcfoz4w/s7eNPEXx/vrH4i/smftAfFnwb4C+L3jHxlpOj6df6avhLxZ9v1ie5s7u5t5W3zBY2HyPlHVirKVZ1bzzxX+yP8AEiPw3rHg34V/sm/tGfD/AMJ+OPid4d8Zy6Fq2oadc+HvCxtbxZLlrOGN98YkU9MhVVAPuquAD+gOL7p/3j/M0q/c/Ef0oooA/9k=" />
+                                  </CheckedImage>
+                                  <Style VerticalAlign="Middle">
+                                    <Font Size="7pt" />
+                                    <BorderStyle Right="Solid" />
+                                    <BorderColor Right="Black" />
+                                    <BorderWidth Right="0.5pt" />
+                                  </Style>
+                                  <Value>
+                                    <String>= False</String>
+                                  </Value>
+                                  <FalseValue>
+                                    <String>= False</String>
+                                  </FalseValue>
+                                  <TrueValue>
+                                    <String>= True</String>
+                                  </TrueValue>
+                                  <Bindings>
+                                    <Binding Path="Value" Expression="=IIF(Fields.COL_15B='X',True, False)" />
+                                  </Bindings>
+                                </CheckBox>
+                                <CheckBox Width="5.26in" Height="0.184in" Left="2.44in" Top="1.808in" Text=" 4. A noncitizen (other than ltem Numbers 2. and 3. above) authorized to work until (exp. date, if any)" Name="cbAnoncitizen(otherthanltemNumbers 2. and 3. above) authorized to work until (exp. date, if any)">
+                                  <CheckedImage>
+                                    <ImageSource Image="/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/wAARCAARABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDP/aU/Zh+Dnw+1rxp8evir8Abj4mfDa++OPjjRviL4psPG2s2WreGYv+EiuLeznjsoLqOB4FztYKu4nA4yCfO/G/7K3wk8X/sw2Px8+HH7P0vwr8C3PxZ8MaT8OtdvvGmsalqviOxOpCO6uJ7O4upYI42aMBQV3qQRzjcfoz4w/s7eNPEXx/vrH4i/smftAfFnwb4C+L3jHxlpOj6df6avhLxZ9v1ie5s7u5t5W3zBY2HyPlHVirKVZ1bzzxX+yP8AEiPw3rHg34V/sm/tGfD/AMJ+OPid4d8Zy6Fq2oadc+HvCxtbxZLlrOGN98YkU9MhVVAPuquAD+gOL7p/3j/M0q/c/Ef0oooA/9k=" />
+                                  </CheckedImage>
+                                  <Style VerticalAlign="Middle">
+                                    <Font Size="7pt" />
+                                    <BorderStyle Right="Solid" />
+                                    <BorderColor Right="Black" />
+                                    <BorderWidth Right="0.5pt" />
+                                  </Style>
+                                  <Value>
+                                    <String>= False</String>
+                                  </Value>
+                                  <FalseValue>
+                                    <String>= False</String>
+                                  </FalseValue>
+                                  <TrueValue>
+                                    <String>= True</String>
+                                  </TrueValue>
+                                  <Bindings>
+                                    <Binding Path="Value" Expression="=IIF(Fields.COL_15D=&quot;X&quot;, True , False)" />
+                                  </Bindings>
+                                </CheckBox>
+                                <CheckBox Width="5.26in" Height="0.169in" Left="2.44in" Top="1.638in" Text=" 3. A lawful permanent resident (Enter USCIS or A-Number.)" Name="cbAlawfulpermanentresident(Enter USCIS or A-Number,)">
+                                  <CheckedImage>
+                                    <ImageSource Image="/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/wAARCAARABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDP/aU/Zh+Dnw+1rxp8evir8Abj4mfDa++OPjjRviL4psPG2s2WreGYv+EiuLeznjsoLqOB4FztYKu4nA4yCfO/G/7K3wk8X/sw2Px8+HH7P0vwr8C3PxZ8MaT8OtdvvGmsalqviOxOpCO6uJ7O4upYI42aMBQV3qQRzjcfoz4w/s7eNPEXx/vrH4i/smftAfFnwb4C+L3jHxlpOj6df6avhLxZ9v1ie5s7u5t5W3zBY2HyPlHVirKVZ1bzzxX+yP8AEiPw3rHg34V/sm/tGfD/AMJ+OPid4d8Zy6Fq2oadc+HvCxtbxZLlrOGN98YkU9MhVVAPuquAD+gOL7p/3j/M0q/c/Ef0oooA/9k=" />
+                                  </CheckedImage>
+                                  <Style VerticalAlign="Middle">
+                                    <Font Size="7pt" />
+                                    <BorderStyle Right="Solid" />
+                                    <BorderColor Right="Black" />
+                                    <BorderWidth Right="0.5pt" />
+                                  </Style>
+                                  <Value>
+                                    <String>= False</String>
+                                  </Value>
+                                  <FalseValue>
+                                    <String>= False</String>
+                                  </FalseValue>
+                                  <TrueValue>
+                                    <String>= True</String>
+                                  </TrueValue>
+                                  <Bindings>
+                                    <Binding Path="Value" Expression="=IIF(Fields.COL_15C='X',True, False)" />
+                                  </Bindings>
+                                </CheckBox>
+                              </Items>
+                            </Panel>
+                          </ReportItem>
+                          <ChildGroups>
+                            <TableGroup Name="group21">
+                              <ReportItem>
+                                <Panel Width="739.2px" Height="388.95px" Left="0in" Top="0in" Name="panel3">
+                                  <Style VerticalAlign="Middle" />
+                                  <Items>
+                                    <TextBox Width="7.7in" Height="0.236in" Left="0in" Top="0in" Value="Section 2. Employer Review and Verification: Employers or their authorized representative must complete and sign Section 2 within three business days after the employee's first day of employment, and must physically examine, or examine consistent with an alternative procedure authorized by the secretary of DHS, documentation from List A OR a combination of documentation from List B and List C. Enter any additional documentation in the Additional Information box; see Instructions." Name="tbSection2">
+                                      <Style>
+                                        <Font Size="6.3pt" />
+                                        <BorderStyle Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                        <Padding Top="2pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.25in" Height="0.137in" Left="6.45in" Top="0.236in" Value="LIST C" Name="tbListC">
+                                      <Style TextAlign="Center" VerticalAlign="Middle">
+                                        <Font Size="8pt" />
+                                        <BorderStyle Right="Solid" />
+                                        <BorderColor Right="Black" />
+                                        <BorderWidth Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.7in" Height="0.137in" Left="3.45in" Top="0.236in" Value="List B" Name="tbListB">
+                                      <Style TextAlign="Center" VerticalAlign="Middle">
+                                        <Font Size="8pt" />
+                                        <BorderStyle Bottom="None" />
+                                        <BorderColor Bottom="Black" />
+                                        <BorderWidth Bottom="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="3.2in" Height="0.137in" Left="0in" Top="0.236in" Value="LIST A" Name="tbListA">
+                                      <Style TextAlign="Center" VerticalAlign="Middle">
+                                        <Font Size="8pt" />
+                                        <BorderStyle Bottom="None" Left="Solid" />
+                                        <BorderColor Bottom="Black" Left="Black" />
+                                        <BorderWidth Bottom="0.5pt" Left="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.3in" Height="0.137in" Left="5.15in" Top="0.236in" Value="AND " Name="tbAnd">
+                                      <Style TextAlign="Center" VerticalAlign="Middle">
+                                        <Font Size="8pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.5in" Height="0.2in" Left="0in" Top="0.773in" Value="Document Number (if any)" Name="tbDocumentNumberHdr">
+                                      <Style TextAlign="Left" VerticalAlign="Middle">
+                                        <Font Size="8pt" />
+                                        <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.5in" Height="0.2in" Left="0in" Top="0.573in" Value="Issuing Authority" Name="tbIssuingAuthorityHdr">
+                                      <Style TextAlign="Left" VerticalAlign="Middle">
+                                        <Font Size="8pt" />
+                                        <BorderStyle Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.5in" Height="0.2in" Left="0in" Top="0.373in" Value="Document Title 1" Name="tbDocumentTitle1Hdr">
+                                      <Style TextAlign="Left" VerticalAlign="Middle">
+                                        <Font Size="8.5pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.5in" Height="0.2in" Left="0in" Top="1.173in" Value="Document Title 2 (if any)" Name="tbDocumentTitle2Hdr">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8.5pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.5in" Height="0.2in" Left="0in" Top="0.973in" Value="Expiration Date (if any)" Name="tbExpirationDateHdr">
+                                      <Style TextAlign="Left" VerticalAlign="Middle">
+                                        <Font Size="8pt" />
+                                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.5in" Height="0.2in" Left="0in" Top="1.373in" Value="Issuing Authority" Name="tbIssuingAuthority2Hdr">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8pt" />
+                                        <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.5in" Height="0.2in" Left="0in" Top="1.943in" Value="Document Title 3 (if any)" Name="tbDocumentTitle3Hdr">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8.5pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.5in" Height="0.194in" Left="0in" Top="2.143in" Value="Issuing Authority" Name="tbIssuingAuthority3Hdr">
+                                      <Style TextAlign="Left" VerticalAlign="Middle">
+                                        <Font Size="8pt" />
+                                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.5in" Height="0.2in" Left="0in" Top="2.338in" Value="Document Number (if any)" Name="tbDocumentNumber3Hdr">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8pt" />
+                                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="None" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.5in" Height="0.186in" Left="0in" Top="2.543in" Value="Expiration Date (if any)" Name="tbExpirationDate3Hdr">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8pt" />
+                                        <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.7in" Height="0.2in" Left="1.5in" Top="0.373in" Value="= Fields.COL_23" Name="tbDocLisA">
+                                      <Style TextAlign="Left" VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Bottom="Solid" Left="None" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="1pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.7in" Height="0.2in" Left="1.5in" Top="1.373in" Value="= Fields.COL_28" Name="tbIssuingAuthority2">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                        <BorderStyle Top="None" Bottom="Solid" Left="None" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.7in" Height="0.194in" Left="1.5in" Top="2.143in" Value="= Fields.COL_32" Name="tbIssuingAuthority3">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Bottom="Solid" Left="None" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.7in" Height="0.2in" Left="1.5in" Top="1.943in" Value="= Fields.COL_31" Name="tbDocumentTitle3">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Bottom="None" Left="None" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.7in" Height="0.2in" Left="1.5in" Top="0.973in" Value="= Fields.COL_26" Format="{0:MM-dd-yyyy}" Name="tbExpirationDateLisA">
+                                      <Style TextAlign="Left" VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Bottom="Solid" Left="None" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.7in" Height="0.2in" Left="1.5in" Top="0.773in" Value="= Fields.COL_25" Name="tbDocumentNumberLisA">
+                                      <Style TextAlign="Left" VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Bottom="None" Left="None" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.7in" Height="0.2in" Left="1.5in" Top="1.173in" Value="= Fields.COL_27" Name="tbDocumentTitle2LisA">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Bottom="Solid" Left="None" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="1pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.7in" Height="0.2in" Left="1.5in" Top="0.573in" Value="= Fields.COL_24" Name="tbIssuingAuthorityLisA">
+                                      <Style TextAlign="Left" VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Bottom="Solid" Left="None" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.7in" Height="0.186in" Left="1.5in" Top="2.538in" Value="= Fields.COL_34" Format="{0:MM-dd-yyyy}" Name="tbExpirationDate3">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Bottom="None" Left="None" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.7in" Height="0.2in" Left="1.5in" Top="2.338in" Value="= Fields.COL_33" Name="tbDocumentNumber3">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                        <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.95in" Height="0.2in" Left="3.45in" Top="0.373in" Value="= Fields.COL_36" Name="tbDocLisB">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8.5pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="2.3in" Height="0.2in" Left="5.4in" Top="0.373in" Value="= Fields.COL_41" Name="tbDocLisC">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8.5pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.95in" Height="0.2in" Left="3.45in" Top="0.573in" Value="= Fields.COL_37" Name="tbIssuingAuthorityLisB">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8.5pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="2.3in" Height="0.2in" Left="5.4in" Top="0.573in" Value="= Fields.COL_42" Name="tbIssuingAuthorityLisC">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8.5pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.95in" Height="0.2in" Left="3.45in" Top="0.773in" Value="= Fields.COL_38" Name="tbDocumentNumberLisB">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8.5pt" Bold="True" />
+                                        <BorderStyle Top="None" Bottom="None" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.95in" Height="0.2in" Left="3.45in" Top="0.973in" Value="= Fields.COL_39" Format="{0:MM-dd-yyyy}" Name="tbExpirationDateLisB">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8.5pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="2.3in" Height="0.2in" Left="5.4in" Top="0.773in" Value="= Fields.COL_43" Name="tbDocumentNumberLisC">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8.5pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="2.3in" Height="0.2in" Left="5.4in" Top="0.973in" Value="= Fields.COL_44" Format="{0:MM-dd-yyyy}" Name="tbExpirationDateLisC">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8.5pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="4.5in" Height="0.153in" Left="3.2in" Top="1.173in" Value="Additional Information" Name="tbAdditionInfo">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8.5pt" Bold="True" />
+                                        <BorderStyle Bottom="Solid" Right="Solid" />
+                                        <BorderColor Bottom="Black" Right="Black" />
+                                        <BorderWidth Bottom="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="6in" Height="0.298in" Left="0in" Top="2.729in" Value="Certification: I attest,under penalty of perjury,that(1) I have examined the documentation presented by the above-named employee, (2) the above-listed documentation appears to be genuine and to relate to the employee named, and (3) to the best of my knowledge, the employee is authorized to work in the United States." Name="tbCertification">
+                                      <Style>
+                                        <Font Size="6pt" Bold="True" />
+                                        <BorderStyle Top="Solid" Left="Solid" />
+                                        <BorderColor Top="Black" Left="Black" />
+                                        <BorderWidth Top="0.5pt" Left="0.5pt" />
+                                        <Padding Top="2pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.7in" Height="0.098in" Left="6in" Top="2.729in" Value="First Day of Employment(mm/dd/yyyy):" Name="tbFirstDayDateHdr">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="6.5pt" />
+                                        <BorderStyle Top="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.3in" Height="0.188in" Left="6.4in" Top="3.029in" Value="Today's Date (mm/dd/yyyy)" Name="tbTodayDate2Hdr">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="6pt" />
+                                        <BorderStyle Top="Solid" Bottom="None" Left="None" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="3.01in" Height="0.186in" Left="3.39in" Top="3.029in" Value="Signature of Employer or Authorized Representatlve" Name="tbAdminSign">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="7pt" />
+                                        <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="3.39in" Height="0.188in" Left="0in" Top="3.029in" Value="Last Name, First Name and Title of Employer or Authorized Representative" Name="tbAuthorizedRepresentativeHdr">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="7pt" />
+                                        <BorderStyle Top="Solid" Bottom="None" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.3in" Height="0.335in" Left="6.4in" Top="3.217in" Value="= Fields.COL_50" Format="{0:MM-dd-yyyy}" Name="tbTodayDate2">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                        <BorderStyle Right="Solid" />
+                                        <BorderColor Right="Black" />
+                                        <BorderWidth Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="2.6in" Height="0.175in" Left="0in" Top="3.552in" Value="Employer's Business or Organization Name" Name="tbOrganizationNameHdr">
+                                      <Style TextAlign="Center" VerticalAlign="Middle">
+                                        <Font Size="7pt" />
+                                        <BorderStyle Top="Solid" Left="Solid" Right="None" />
+                                        <BorderColor Top="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Left="0.5pt" Right="1pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="5.1in" Height="0.175in" Left="2.6in" Top="3.552in" Value="Employer's Business or Organization Address, City or Town, State, ZIP Code" Name="tbOrgAddHdr">
+                                      <Style TextAlign="Center" VerticalAlign="Middle">
+                                        <Font Size="7pt" />
+                                        <BorderStyle Top="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="2.6in" Height="0.285in" Left="0in" Top="3.727in" Value="= Fields.COL_51" Name="tbOrganizationName">
+                                      <Style TextAlign="Center" VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                        <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="None" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="1pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="5.1in" Height="0.285in" Left="2.6in" Top="3.727in" Value="= Fields.COL_52" Name="tbOrgAdd">
+                                      <Style TextAlign="Center" VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                        <BorderStyle Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="4.493in" Height="1.2in" Left="3.207in" Top="1.327in" Value="" Name="tbAdditionalInfo">
+                                      <Style>
+                                        <BorderStyle Right="Solid" />
+                                        <BorderColor Right="Black" />
+                                        <BorderWidth Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="3.39in" Height="0.335in" Left="0in" Top="3.217in" Value="= Fields.COL_48" Name="tbAuthorizedRepresentative">
+                                      <Style TextAlign="Center" VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                        <BorderStyle Left="Solid" Right="None" />
+                                        <BorderColor Left="Black" Right="Black" />
+                                        <BorderWidth Left="0.5pt" Right="1pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="0.208in" Height="0.124in" Left="3.2in" Top="0.249in" Value="OR" Name="tbLisOR">
+                                      <Style>
+                                        <Font Size="7pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <CheckBox Width="4.493in" Height="0.202in" Left="3.207in" Top="2.527in" Text=" Check here if you used an alternative procedure authorized by DHS to examine documents." Name="cbAuthorized">
+                                      <CheckedImage>
+                                        <ImageSource Image="/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/wAARCAARABADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDP/aU/Zh+Dnw+1rxp8evir8Abj4mfDa++OPjjRviL4psPG2s2WreGYv+EiuLeznjsoLqOB4FztYKu4nA4yCfO/G/7K3wk8X/sw2Px8+HH7P0vwr8C3PxZ8MaT8OtdvvGmsalqviOxOpCO6uJ7O4upYI42aMBQV3qQRzjcfoz4w/s7eNPEXx/vrH4i/smftAfFnwb4C+L3jHxlpOj6df6avhLxZ9v1ie5s7u5t5W3zBY2HyPlHVirKVZ1bzzxX+yP8AEiPw3rHg34V/sm/tGfD/AMJ+OPid4d8Zy6Fq2oadc+HvCxtbxZLlrOGN98YkU9MhVVAPuquAD+gOL7p/3j/M0q/c/Ef0oooA/9k=" />
+                                      </CheckedImage>
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="7pt" />
+                                        <BorderStyle Right="Solid" />
+                                        <BorderColor Right="Black" />
+                                        <BorderWidth Right="0.5pt" />
+                                        <Padding Left="3pt" />
+                                      </Style>
+                                      <Value>
+                                        <String>= False</String>
+                                      </Value>
+                                      <Bindings>
+                                        <Binding Path="Value" Expression="=IIF(Fields.COL_45=&quot;X&quot;, True , False)" />
+                                      </Bindings>
+                                    </CheckBox>
+                                    <TextBox Width="1.5in" Height="0.2in" Left="0in" Top="1.574in" Value="Document Number (if any)" Name="tbDocumentNumber2Hdr">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8pt" />
+                                        <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.7in" Height="0.2in" Left="1.5in" Top="1.574in" Value="= Fields.COL_29" Name="tbDocumentNumber2">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                        <BorderStyle Top="None" Bottom="Solid" Left="None" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.5in" Height="0.169in" Left="0in" Top="1.774in" Value="Expiration Date (if any)" Name="tbExpirationDate2Hdr">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8pt" />
+                                        <BorderStyle Top="None" Bottom="None" Left="Solid" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <TextBox Width="1.7in" Height="0.169in" Left="1.5in" Top="1.774in" Value="= Fields.COL_30" Format="{0:MM-dd-yyyy}" Name="tbExpirationDate2">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                        <BorderStyle Top="None" Bottom="None" Left="None" Right="Solid" />
+                                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Top="0.5pt" Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                    <PictureBox Width="3.01in" Height="0.337in" Left="3.39in" Top="3.215in" Sizing="Stretch" Name="pbAdminSign">
+                                      <Style>
+                                        <BorderStyle Bottom="Solid" Left="Solid" Right="Solid" />
+                                        <BorderColor Bottom="Black" Left="Black" Right="Black" />
+                                        <BorderWidth Bottom="0.5pt" Left="0.5pt" Right="0.5pt" />
+                                        <Padding Right="0.5pt" />
+                                      </Style>
+                                      <Bindings>
+                                        <Binding Path="Value" Expression="= Fields.COL_49" />
+                                      </Bindings>
+                                    </PictureBox>
+                                    <TextBox Width="1.7in" Height="0.2in" Left="6in" Top="2.827in" Value="= Fields.COL_47" Format="{0:MM-dd-yyyy}" Name="tbFirstDayDate">
+                                      <Style VerticalAlign="Middle">
+                                        <Font Size="8pt" Bold="True" />
+                                        <BorderStyle Left="Solid" Right="Solid" />
+                                        <BorderColor Left="Black" Right="Black" />
+                                        <BorderWidth Left="0.5pt" Right="0.5pt" />
+                                      </Style>
+                                    </TextBox>
+                                  </Items>
+                                </Panel>
+                              </ReportItem>
+                              <ChildGroups>
+                                <TableGroup Name="group1" />
+                              </ChildGroups>
+                            </TableGroup>
+                          </ChildGroups>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ChildGroups>
+            </TableGroup>
+          </ColumnGroups>
+        </Table>
+      </Items>
+    </DetailSection>
+    <PageFooterSection Height="0.3in" Name="pfsI-9">
+      <Items>
+        <Shape Width="7.639in" Height="0.05in" Left="0.05in" Top="0.013in" Name="HLine">
+          <ShapeType>
+            <LineShape Direction="EW" />
+          </ShapeType>
+        </Shape>
+        <TextBox Width="1.5in" Height="0.09in" Left="0.3in" Top="0.064in" Value="Form I-9 Edition 08/01/23" Name="tbEdition">
+          <Style>
+            <Font Size="8pt" Bold="True" />
+          </Style>
+        </TextBox>
+        <TextBox Width="2.5in" Height="0.078in" Left="4.3in" Top="0.076in" Value="='Page ' + PageNumber + ' of ' + PageCount" Name="tbPageIndexFtr">
+          <Style TextAlign="Right" VerticalAlign="Middle">
+            <Font Name="Arial" Size="8pt" Bold="False" />
+          </Style>
+        </TextBox>
+      </Items>
+    </PageFooterSection>
+  </Items>
+  <PageSettings PaperKind="Letter" Landscape="False" ColumnCount="1" ColumnSpacing="0in" ContinuousPaper="False">
+    <Margins>
+      <MarginsU Left="1cm" Right="1cm" Top="1cm" Bottom="1cm" />
+    </Margins>
+    <Watermarks>
+      <TextWatermark Text="=iif(Parameters.P_PREVIEW_FLAG.Value = 'Y' , 'VIEW ONLY', '')" Color="DimGray" Orientation="Diagonal" Position="Front">
+        <Font Size="1.6in" />
+      </TextWatermark>
+    </Watermarks>
+  </PageSettings>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <ReportParameters>
+    <ReportParameter Name="P_SELF_REG_INV_DTL_ID" Type="Integer">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_PREVIEW_FLAG">
+      <Value>
+        <String>Y</String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>

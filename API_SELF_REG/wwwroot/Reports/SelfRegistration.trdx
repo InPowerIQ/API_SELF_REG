@@ -1,0 +1,1449 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report DataSourceName="sdsOnboardItems" Width="8.5in" Name="SelfRegistration" xmlns="http://schemas.telerik.com/reporting/2020/2.0">
+  <Style>
+    <BorderStyle Left="None" Right="None" />
+    <BorderColor Left="Black" Right="Black" />
+    <BorderWidth Left="1pt" Right="1pt" />
+  </Style>
+  <DataSources>
+    <SqlDataSource QueryDesignerState="null" ParameterValues="null" ConnectionString="SelfRegConn" SelectCommand="SELECT&#xD;&#xA;&#x9;srid.self_reg_inv_dtl_id&#xD;&#xA;&#x9;, srft.self_reg_form_typ_code&#xD;&#xA;&#x9;, srid.description&#xD;&#xA;&#x9;, srid.self_reg_inv_hdr_id&#xD;&#xA;&#x9;, srih.group_logo&#xD;&#xA;&#x9;, srid.custom_form_report_type&#xD;&#xA;FROM &#xD;&#xA;&#x9;selfregowner.self_reg_invite_details &#x9;&#x9;srid&#xD;&#xA;&#x9;JOIN selfregowner.self_reg_form_types &#x9;&#x9;srft ON ( srid.self_reg_form_typ_id = srft.self_reg_form_typ_id )&#xD;&#xA;&#x9;JOIN selfregowner.self_reg_invite_hdrs &#x9;&#x9;srih ON ( srid.self_reg_inv_hdr_id = srih.self_reg_inv_hdr_id )&#xD;&#xA;WHERE&#xD;&#xA;&#x9;srid.self_reg_inv_hdr_id = :P_SELF_REG_INV_HDR_ID&#xD;&#xA;ORDER BY&#xD;&#xA;&#x9;srid.display_order" Name="sdsOnboardItems">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="P_SELF_REG_INV_HDR_ID">
+          <Value>
+            <String>= Parameters.P_SELF_REG_INV_HDR_ID.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ParameterValues="null" ConnectionString="SelfRegConn" SelectCommand="SELECT &#xD;&#xA;    srdi.fid_ssn                                    &#x9;&#x9;fid_ssn&#xD;&#xA;    , srdi.first_name&#x9;&#x9;&#x9;&#x9;    &#x9;&#x9;first_name&#xD;&#xA;    , srdi.last_name&#x9;&#x9;&#x9;&#x9;    &#x9;&#x9;last_name&#xD;&#xA;    , srdi.middle_initial&#x9;&#x9;&#x9;    &#x9;&#x9;middle_initial&#xD;&#xA;    , srdi.suffix&#x9;&#x9;&#x9;&#x9;    &#x9;&#x9;suffix&#xD;&#xA;    , srdi.birth_date&#x9;&#x9;&#x9;&#x9;    &#x9;&#x9;birth_date&#xD;&#xA;    , DECODE( srdi.gender, 'M', 'MALE', 'F', 'FEMALE')&#x9;&#x9;gender&#xD;&#xA;    , srdi.marital_status&#x9;&#x9;&#x9;    &#x9;&#x9;marital_status&#xD;&#xA;    , srdi.address1&#x9;&#x9;&#x9;&#x9;    &#x9;&#x9;address1&#xD;&#xA;    , srdi.address2&#x9;&#x9;&#x9;&#x9;    &#x9;&#x9;address2&#xD;&#xA;    , srdi.city&#x9;&#x9;&#x9;&#x9;&#x9;    &#x9;&#x9;city&#xD;&#xA;    , srdi.state&#x9;&#x9;&#x9;&#x9;    &#x9;&#x9;state&#xD;&#xA;    , srdi.zip&#x9;&#x9;&#x9;&#x9;&#x9;    &#x9;&#x9;zip&#xD;&#xA;    , srdi.email&#x9;&#x9;&#x9;&#x9;    &#x9;&#x9;email&#xD;&#xA;    , srdi.home_phone&#x9;&#x9;&#x9;&#x9;    &#x9;&#x9;home_phone&#xD;&#xA;    , srdi.cell_phone&#x9;&#x9;&#x9;&#x9;    &#x9;&#x9;cell_phone&#xD;&#xA;    , srdi.work_phone&#x9;&#x9;&#x9;&#x9;    &#x9;&#x9;work_phone&#xD;&#xA;    , srih.hire_date&#x9;&#x9;&#x9;            &#x9;&#x9;hire_date&#xD;&#xA;FROM &#xD;&#xA;    selfregowner.self_reg_demographic_info       &#x9;srdi&#xD;&#xA;    JOIN selfregowner.self_reg_invite_details&#x9;&#x9;srid&#x9;ON ( srdi.self_reg_inv_dtl_id = srid.self_reg_inv_dtl_id )&#xD;&#xA;    JOIN selfregowner.self_reg_invite_hdrs&#x9;    &#x9;srih    ON ( srid.self_reg_inv_hdr_id = srih.self_reg_inv_hdr_id )&#xD;&#xA;WHERE &#xD;&#xA;   srdi.self_reg_inv_dtl_id = :LP_SELF_REG_INV_DTL_ID" Name="sdsDemographics">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="LP_SELF_REG_INV_DTL_ID">
+          <Value>
+            <String>= ReportItem.DataObject.SELF_REG_INV_DTL_ID</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ParameterValues="null" ConnectionString="SelfRegConn" SelectCommand="SELECT&#xD;&#xA;&#x9;srd.self_reg_dep_id                     &#x9;&#x9;DepID&#xD;&#xA;&#x9;, rt.description                        &#x9;&#x9;Deprelationship&#xD;&#xA;&#x9;, srd.dep_ssn                           &#x9;&#x9;Depssn&#xD;&#xA;&#x9;, srd.first_name                        &#x9;&#x9;DepFirstName&#xD;&#xA;&#x9;, srd.last_name                         &#x9;&#x9;DepLastName&#xD;&#xA;&#x9;, srd.middle_initial                    &#x9;&#x9;DepMidInitial&#xD;&#xA;&#x9;, srd.suffix                            &#x9;&#x9;DepSuffix&#xD;&#xA;&#x9;, srd.birth_date                        &#x9;&#x9;DepDOB&#xD;&#xA;&#x9;, DECODE( srd.gender, 'M', 'MALE', 'F', 'FEMALE')&#x9;DepGender&#xD;&#xA;FROM&#xD;&#xA;&#x9;selfregowner.self_reg_dependents &#x9;&#x9;&#x9;&#x9;srd&#xD;&#xA;&#x9;JOIN selfregowner.self_reg_relationship_types &#x9;&#x9;rt   ON ( srd.rel_typ_id = rt.rel_typ_id )&#x9;&#xD;&#xA;WHERE&#xD;&#xA;&#x9;srd.self_reg_inv_dtl_id = :LP_SELF_REG_INV_DTL_ID" Name="sdsDependent">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="LP_SELF_REG_INV_DTL_ID">
+          <Value>
+            <String>= ReportItem.DataObject.SELF_REG_INV_DTL_ID</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ParameterValues="null" ConnectionString="SelfRegConn" SelectCommand="SELECT&#xD;&#xA;&#x9;sra.file_name&#x9;&#x9;filename&#xD;&#xA;&#x9;,sra.description&#x9;description&#xD;&#xA;FROM&#xD;&#xA;&#x9;selfregowner.self_reg_attachments&#x9;sra&#x9;&#x9;&#xD;&#xA;WHERE&#xD;&#xA;&#x9;sra.self_reg_inv_dtl_id = :LP_SELF_REG_INV_DTL_ID" Name="sdsAttachments">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="LP_SELF_REG_INV_DTL_ID">
+          <Value>
+            <String>= ReportItem.DataObject.SELF_REG_INV_DTL_ID</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ParameterValues="null" ConnectionString="SelfRegConn" SelectCommand="SELECT&#xD;&#xA;                p.description                                          &#x9; panel_desc&#xD;&#xA;                , s.description                                          section_desc&#xD;&#xA;    &#x9;&#x9;, q.CUST_FORM_QUES_ID&#xD;&#xA;                , q.question_number&#xD;&#xA;                , q.question_text&#xD;&#xA;                , NVL2(a.answer_text, a.answer_text, (select listagg(answer_selection_text, ',')WITHIN GROUP (ORDER BY answer_selection_text) from selfregowner.self_reg_cf_ans_selections where SELF_REG_CF_ANS_ID = a.self_reg_cf_ans_id))    answer_text&#xD;&#xA;                , a.detailed_answer_text               &#xD;&#xA;    &#x9;&#x9;, a.self_Reg_cf_ans_id&#xD;&#xA;&#x9;&#x9;, q.answer_type&#xD;&#xA;&#x9;&#x9;, d.custom_form_report_type&#xD;&#xA;FROM&#xD;&#xA;                selfregowner.self_reg_invite_details         &#x9;d&#xD;&#xA;                JOIN selfregowner.self_reg_form_types        &#x9;srft ON    ( d.self_reg_form_typ_id = srft.self_reg_form_typ_id )&#xD;&#xA;                LEFT JOIN selfregowner.self_reg_cf_panels    &#x9;p    ON    ( d.cust_form_id  = p.cust_form_id AND d.self_reg_inv_dtl_id = p.self_reg_inv_dtl_id )&#xD;&#xA;                JOIN selfregowner.self_reg_cf_sections       &#x9;s    ON    ( ( d.cust_form_id = s.cust_form_id AND d.self_reg_inv_dtl_id = s.self_reg_inv_dtl_id ) OR ( p.cust_form_panel_id = s.cust_form_panel_id  AND p.self_reg_inv_dtl_id = s.self_reg_inv_dtl_id ))&#xD;&#xA;                JOIN selfregowner.self_reg_cf_questions      &#x9;q    ON    ( s.cust_form_sec_id = q.cust_form_sec_id AND s.self_reg_inv_dtl_id = q.self_reg_inv_dtl_id   )&#xD;&#xA;                LEFT JOIN selfregowner.self_reg_cf_answers   &#x9;a    ON    ( q.cust_form_ques_id = a.cust_form_ques_id AND q.self_reg_inv_dtl_id = a.self_reg_inv_dtl_id   )&#xD;&#xA;WHERE&#xD;&#xA;                d.self_reg_inv_dtl_id = :LP_SELF_REG_INV_DTL_ID&#xD;&#xA;&#x9;&#x9;AND (&#xD;&#xA;&#x9;&#x9;&#x9;( :P_APPROVE_FLAG = 'Y'&#xD;&#xA;              &#x9;&#x9;AND d.custom_form_report_type IS NULL )&#xD;&#xA;     &#x9;&#x9;OR&#xD;&#xA;              &#x9;&#x9;( :P_APPROVE_FLAG = 'N')&#xD;&#xA;              )&#xD;&#xA;ORDER BY&#xD;&#xA;&#x9;&#x9;p.display_seq&#xD;&#xA;&#x9;&#x9;, s.display_seq&#xD;&#xA;&#x9;&#x9;, q.display_seq" Name="sdsCustomForm">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="LP_SELF_REG_INV_DTL_ID">
+          <Value>
+            <String>= ReportItem.DataObject.SELF_REG_INV_DTL_ID</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="String" Name="P_APPROVE_FLAG">
+          <Value>
+            <String>= Parameters.P_APPROVE_FLAG.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ParameterValues="null" ConnectionString="SelfRegConn" SelectCommand="SELECT&#xD;&#xA;&#x9;sra.file_name&#x9;&#x9;filename&#xD;&#xA;&#x9;,sra.description&#x9;description&#xD;&#xA;FROM&#xD;&#xA;&#x9;selfregowner.self_reg_attachments&#x9;sra&#x9;&#x9;&#xD;&#xA;WHERE&#xD;&#xA;&#x9;sra.self_reg_inv_dtl_id = :LP_SELF_REG_INV_DTL_ID&#xD;&#xA;&#x9;AND :P_APPROVE_FLAG = 'N'" Name="sdsI9Document">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="LP_SELF_REG_INV_DTL_ID">
+          <Value>
+            <String>= ReportItem.DataObject.SELF_REG_INV_DTL_ID</String>
+          </Value>
+        </SqlDataSourceParameter>
+        <SqlDataSourceParameter DbType="String" Name="P_APPROVE_FLAG">
+          <Value>
+            <String>= Parameters.P_APPROVE_FLAG.Value</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+    <SqlDataSource QueryDesignerState="null" ParameterValues="null" ConnectionString="SelfRegConn" SelectCommand="SELECT&#xD;&#xA;&#x9;srb.self_reg_ben_id                        BeneficiaryID&#xD;&#xA;&#x9;,srb.primary_beneficiary_flag              BeneficiaryFlag&#xD;&#xA;&#x9;,rt.description                            Relationship&#xD;&#xA;&#x9;,srb.percentage                            Percentage&#xD;&#xA;&#x9;,srb.last_name ||' '|| srb.first_name      Name&#xD;&#xA;&#x9;,srb.birth_date                            DOB&#xD;&#xA;&#x9;,p.description                             Plan&#xD;&#xA;&#x9;,srb.address                               Address&#xD;&#xA;&#x9;,srb.city                                  City&#xD;&#xA;&#x9;,srb.state                                 State&#xD;&#xA;&#x9;,srb.zip                                   Zip&#xD;&#xA;&#x9;,srb.home_phone                            HomePhone&#xD;&#xA;FROM  &#xD;&#xA;&#x9;selfregowner.self_reg_beneficiaries                     &#x9;&#x9;&#x9;srb   &#xD;&#xA;&#x9;LEFT JOIN selfregowner.self_reg_plans                         &#x9;p           ON ( p.pln_id = srb.pln_id )&#xD;&#xA; &#x9;LEFT JOIN selfregowner.self_reg_relationship_types                &#x9;&#x9;rt          ON ( rt.rel_typ_id = srb.rel_typ_id )&#xD;&#xA;WHERE&#xD;&#xA;&#x9;srb.self_reg_inv_dtl_id = :LP_SELF_REG_INV_DTL_ID" Name="sdsBeneficiary">
+      <Parameters>
+        <SqlDataSourceParameter DbType="Int64" Name="LP_SELF_REG_INV_DTL_ID">
+          <Value>
+            <String>= ReportItem.DataObject.SELF_REG_INV_DTL_ID</String>
+          </Value>
+        </SqlDataSourceParameter>
+      </Parameters>
+    </SqlDataSource>
+  </DataSources>
+  <Items>
+    <PageHeaderSection Height="1.4in" Name="pfsInvitationDataHdr">
+      <Style Visible="True" />
+      <Items>
+        <TextBox Width="3.986in" Height="0.3in" Left="2.3in" Top="0.5in" Value="NEW HIRE REGISTRATION" Name="tbNewHireReg">
+          <Style BackgroundColor="White" Color="Black" TextAlign="Center" VerticalAlign="Middle">
+            <Font Size="14pt" Bold="True" Italic="False" />
+          </Style>
+        </TextBox>
+        <TextBox Width="0.5in" Height="0.2in" Left="6.9in" Top="1.1in" Value="Ref# :" Name="tbRef#Hdr" />
+        <TextBox Width="0.722in" Height="0.2in" Left="7.4in" Top="1.1in" Value="= Fields.SELF_REG_INV_HDR_ID" Name="tbRef#" />
+        <PictureBox Width="1.148in" Height="0.9in" Left="0.9in" Top="0.3in" Sizing="Stretch" MimeType="" Name="pbGrpLogo">
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIF(Fields.GROUP_LOGO is Nothing, False, True)" />
+            <Binding Path="Value" Expression="=IIF(Fields.GROUP_LOGO is Nothing Or Fields.GROUP_LOGO.Length = 0, Null, Fields.GROUP_LOGO)" />
+          </Bindings>
+        </PictureBox>
+      </Items>
+    </PageHeaderSection>
+    <DetailSection CanShrink="True" PageBreak="None" KeepTogether="False" Height="7.2in" Name="dsOnboardDetails">
+      <Style>
+        <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+      </Style>
+      <Items>
+        <Panel Width="7.577in" Height="2.1in" Left="0.323in" Top="0in" CanShrink="True" KeepTogether="True" Name="pnlDemographics">
+          <Style>
+            <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+            <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+            <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+          </Style>
+          <Items>
+            <Table DataSourceName="sdsDemographics" Width="7.353in" Height="1.8in" Left="0.177in" Top="0.25in" NoDataMessage="=' No Records to Display '" Name="table1">
+              <Body>
+                <Cells>
+                  <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.179in" Height="0.2in" Left="0in" Top="0in" Value="Mobile Phone :" CanGrow="True" CanShrink="False" Name="tbMobileNumberHdr">
+                        <Style TextAlign="Left" VerticalAlign="Middle">
+                          <Font Size="9pt" Bold="True" />
+                          <Padding Left="3pt" Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.382in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.CELL_PHONE" CanGrow="True" CanShrink="False" Name="tbMobileNumber">
+                        <Style TextAlign="Left" VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <Padding Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="2.496in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.HIRE_DATE" Format="{0:MM-dd-yyyy}" CanGrow="True" CanShrink="False" Name="tbEmploymentDate">
+                        <Style TextAlign="Left" VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <Padding Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.296in" Height="0.2in" Left="0in" Top="0in" Value="Employment Date :" CanGrow="True" CanShrink="False" Name="tbEmploymentDateHdr" StyleName="">
+                        <Style TextAlign="Left" VerticalAlign="Middle">
+                          <Font Size="9pt" Bold="True" />
+                          <Padding Left="3pt" Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                </Cells>
+                <Columns>
+                  <Column Width="1.179in" />
+                  <Column Width="2.382in" />
+                  <Column Width="1.296in" />
+                  <Column Width="2.496in" />
+                </Columns>
+                <Rows>
+                  <Row Height="0.2in" />
+                </Rows>
+              </Body>
+              <Corner />
+              <RowGroups>
+                <TableGroup Name="detailTableGroup">
+                  <Groupings>
+                    <Grouping />
+                  </Groupings>
+                </TableGroup>
+              </RowGroups>
+              <ColumnGroups>
+                <TableGroup Name="tableGroup">
+                  <ReportItem>
+                    <TextBox Width="1.179in" Height="0.2in" Left="0in" Top="0in" Value="SSN :" CanGrow="True" CanShrink="False" Name="tbSSNHdr" StyleName="">
+                      <Style TextAlign="Left" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <Padding Left="3pt" Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group18">
+                      <ReportItem>
+                        <TextBox Width="1.179in" Height="0.2in" Left="0in" Top="0in" Value="Legal First Name :" CanGrow="True" CanShrink="False" Name="tbFirstNameHdr" StyleName="">
+                          <Style TextAlign="Left" VerticalAlign="Middle">
+                            <Font Size="9pt" Bold="True" />
+                            <Padding Left="3pt" Top="0.1in" Bottom="0.1in" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group15">
+                          <ReportItem>
+                            <TextBox Width="1.179in" Height="0.2in" Left="0in" Top="0in" Value="Legal Last Name :" CanGrow="True" CanShrink="False" Name="tbLastNameHdr" StyleName="">
+                              <Style TextAlign="Left" VerticalAlign="Middle">
+                                <Font Size="9pt" Bold="True" />
+                                <Padding Left="3pt" Top="0.1in" Bottom="0.1in" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                          <ChildGroups>
+                            <TableGroup Name="group12">
+                              <ReportItem>
+                                <TextBox Width="1.179in" Height="0.2in" Left="0in" Top="0in" Value="Gender :" CanGrow="True" CanShrink="False" Name="tbGenderHdr" StyleName="">
+                                  <Style TextAlign="Left" VerticalAlign="Middle">
+                                    <Font Size="9pt" Bold="True" />
+                                    <Padding Left="3pt" Top="0.1in" Bottom="0.1in" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                              <ChildGroups>
+                                <TableGroup Name="group9">
+                                  <ReportItem>
+                                    <TextBox Width="1.179in" Height="0.2in" Left="0in" Top="0in" Value="Address Line 1 :" CanGrow="True" CanShrink="False" Name="tbAddressLine1Hdr" StyleName="">
+                                      <Style TextAlign="Left" VerticalAlign="Middle">
+                                        <Font Size="9pt" Bold="True" />
+                                        <Padding Left="3pt" Top="0.1in" Bottom="0.1in" />
+                                      </Style>
+                                    </TextBox>
+                                  </ReportItem>
+                                  <ChildGroups>
+                                    <TableGroup Name="group6">
+                                      <ReportItem>
+                                        <TextBox Width="1.179in" Height="0.2in" Left="0in" Top="0in" Value="City :" CanGrow="True" CanShrink="False" Name="tbCityHdr" StyleName="">
+                                          <Style TextAlign="Left" VerticalAlign="Middle">
+                                            <Font Size="9pt" Bold="True" />
+                                            <Padding Left="3pt" Top="0.1in" Bottom="0.1in" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                      <ChildGroups>
+                                        <TableGroup Name="group3">
+                                          <ReportItem>
+                                            <TextBox Width="1.179in" Height="0.2in" Left="0in" Top="0in" Value="Zip :" CanGrow="True" CanShrink="False" Name="tbZipHdr" StyleName="">
+                                              <Style TextAlign="Left" VerticalAlign="Middle">
+                                                <Font Size="9pt" Bold="True" />
+                                                <Padding Left="3pt" Top="0.1in" Bottom="0.1in" />
+                                              </Style>
+                                            </TextBox>
+                                          </ReportItem>
+                                          <ChildGroups>
+                                            <TableGroup Name="group">
+                                              <ReportItem>
+                                                <TextBox Width="1.179in" Height="0.2in" Left="0in" Top="0in" Value="Primary Number :" CanGrow="True" CanShrink="False" Name="tbPrimaryContactHdr">
+                                                  <Style TextAlign="Left" VerticalAlign="Middle">
+                                                    <Font Size="9pt" Bold="True" />
+                                                    <Padding Left="3pt" Top="0.1in" Bottom="0.1in" />
+                                                  </Style>
+                                                </TextBox>
+                                              </ReportItem>
+                                            </TableGroup>
+                                          </ChildGroups>
+                                        </TableGroup>
+                                      </ChildGroups>
+                                    </TableGroup>
+                                  </ChildGroups>
+                                </TableGroup>
+                              </ChildGroups>
+                            </TableGroup>
+                          </ChildGroups>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+                <TableGroup Name="tableGroup1">
+                  <ReportItem>
+                    <TextBox Width="2.382in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.FID_SSN" CanGrow="True" CanShrink="False" Name="tbSSN" StyleName="">
+                      <Style TextAlign="Left" VerticalAlign="Middle">
+                        <Font Size="9pt" />
+                        <Padding Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group19">
+                      <ReportItem>
+                        <TextBox Width="2.382in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.FIRST_NAME" CanGrow="True" CanShrink="False" Name="tbFirstName" StyleName="">
+                          <Style TextAlign="Left" VerticalAlign="Middle">
+                            <Font Size="9pt" />
+                            <Padding Top="0.1in" Bottom="0.1in" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group16">
+                          <ReportItem>
+                            <TextBox Width="2.382in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.LAST_NAME" CanGrow="True" CanShrink="False" Name="tbLastName" StyleName="">
+                              <Style TextAlign="Left" VerticalAlign="Middle">
+                                <Font Size="9pt" />
+                                <Padding Top="0.1in" Bottom="0.1in" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                          <ChildGroups>
+                            <TableGroup Name="group13">
+                              <ReportItem>
+                                <TextBox Width="2.382in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.GENDER" CanGrow="True" CanShrink="False" Name="tbGender" StyleName="">
+                                  <Style TextAlign="Left" VerticalAlign="Middle">
+                                    <Font Size="9pt" />
+                                    <Padding Top="0.1in" Bottom="0.1in" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                              <ChildGroups>
+                                <TableGroup Name="group10">
+                                  <ReportItem>
+                                    <TextBox Width="2.382in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.ADDRESS1" CanGrow="True" CanShrink="False" Name="tbAddressLine1" StyleName="">
+                                      <Style TextAlign="Left" VerticalAlign="Middle">
+                                        <Font Size="9pt" />
+                                        <Padding Top="0.1in" Bottom="0.1in" />
+                                      </Style>
+                                    </TextBox>
+                                  </ReportItem>
+                                  <ChildGroups>
+                                    <TableGroup Name="group7">
+                                      <ReportItem>
+                                        <TextBox Width="2.382in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.CITY" CanGrow="True" CanShrink="False" Name="tbCity" StyleName="">
+                                          <Style TextAlign="Left" VerticalAlign="Middle">
+                                            <Font Size="9pt" />
+                                            <Padding Top="0.1in" Bottom="0.1in" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                      <ChildGroups>
+                                        <TableGroup Name="group4">
+                                          <ReportItem>
+                                            <TextBox Width="2.382in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.ZIP" CanGrow="True" CanShrink="False" Name="tbZip" StyleName="">
+                                              <Style TextAlign="Left" VerticalAlign="Middle">
+                                                <Font Size="9pt" />
+                                                <Padding Top="0.1in" Bottom="0.1in" />
+                                              </Style>
+                                            </TextBox>
+                                          </ReportItem>
+                                          <ChildGroups>
+                                            <TableGroup Name="group1">
+                                              <ReportItem>
+                                                <TextBox Width="2.382in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.HOME_PHONE" CanGrow="True" CanShrink="False" Name="tbPrimaryContact">
+                                                  <Style TextAlign="Left" VerticalAlign="Middle">
+                                                    <Font Size="9pt" />
+                                                    <Padding Top="0.1in" Bottom="0.1in" />
+                                                  </Style>
+                                                </TextBox>
+                                              </ReportItem>
+                                            </TableGroup>
+                                          </ChildGroups>
+                                        </TableGroup>
+                                      </ChildGroups>
+                                    </TableGroup>
+                                  </ChildGroups>
+                                </TableGroup>
+                              </ChildGroups>
+                            </TableGroup>
+                          </ChildGroups>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+                <TableGroup Name="group21">
+                  <ReportItem>
+                    <TextBox Width="1.296in" Height="0.2in" Left="0in" Top="0in" Value="Date of Birth :" CanGrow="True" CanShrink="False" Name="tbDOBHdr" StyleName="">
+                      <Style TextAlign="Left" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <Padding Left="3pt" Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group22">
+                      <ReportItem>
+                        <TextBox Width="1.296in" Height="0.2in" Left="0in" Top="0in" Value="Middle Initial :" CanGrow="True" CanShrink="False" Name="tbMiddleInitialHdr" StyleName="">
+                          <Style TextAlign="Left" VerticalAlign="Middle">
+                            <Font Size="9pt" Bold="True" />
+                            <Padding Left="3pt" Top="0.1in" Bottom="0.1in" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group23">
+                          <ReportItem>
+                            <TextBox Width="1.296in" Height="0.2in" Left="0in" Top="0in" Value="Suffix :" CanGrow="True" CanShrink="False" Name="tbSuffixHdr" StyleName="">
+                              <Style TextAlign="Left" VerticalAlign="Middle">
+                                <Font Size="9pt" Bold="True" />
+                                <Padding Left="3pt" Top="0.1in" Bottom="0.1in" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                          <ChildGroups>
+                            <TableGroup Name="group24">
+                              <ReportItem>
+                                <TextBox Width="1.296in" Height="0.2in" Left="0in" Top="0in" Value="Marital Status :" CanGrow="True" CanShrink="False" Name="tbMaritalStatusHdr" StyleName="">
+                                  <Style TextAlign="Left" VerticalAlign="Middle">
+                                    <Font Size="9pt" Bold="True" />
+                                    <Padding Left="3pt" Top="0.1in" Bottom="0.1in" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                              <ChildGroups>
+                                <TableGroup Name="group25">
+                                  <ReportItem>
+                                    <TextBox Width="1.296in" Height="0.2in" Left="0in" Top="0in" Value="Address Line 2 :" CanGrow="True" CanShrink="False" Name="tbAddressLine2Hdr" StyleName="">
+                                      <Style TextAlign="Left" VerticalAlign="Middle">
+                                        <Font Size="9pt" Bold="True" />
+                                        <Padding Left="3pt" Top="0.1in" Bottom="0.1in" />
+                                      </Style>
+                                    </TextBox>
+                                  </ReportItem>
+                                  <ChildGroups>
+                                    <TableGroup Name="group26">
+                                      <ReportItem>
+                                        <TextBox Width="1.296in" Height="0.2in" Left="0in" Top="0in" Value="State :" CanGrow="True" CanShrink="False" Name="tbStateHdr" StyleName="">
+                                          <Style TextAlign="Left" VerticalAlign="Middle">
+                                            <Font Size="9pt" Bold="True" />
+                                            <Padding Left="3pt" Top="0.1in" Bottom="0.1in" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                      <ChildGroups>
+                                        <TableGroup Name="group27">
+                                          <ReportItem>
+                                            <TextBox Width="1.296in" Height="0.2in" Left="0in" Top="0in" Value="Email Address :" CanGrow="True" CanShrink="False" Name="tbEmailAddressHdr" StyleName="">
+                                              <Style TextAlign="Left" VerticalAlign="Middle">
+                                                <Font Size="9pt" Bold="True" />
+                                                <Padding Left="3pt" Top="0.1in" Bottom="0.1in" />
+                                              </Style>
+                                            </TextBox>
+                                          </ReportItem>
+                                          <ChildGroups>
+                                            <TableGroup Name="group28">
+                                              <ReportItem>
+                                                <TextBox Width="1.296in" Height="0.2in" Left="0in" Top="0in" Value="Work Phone :" CanGrow="True" CanShrink="False" Name="tbWorkPhoneHdr" StyleName="">
+                                                  <Style TextAlign="Left" VerticalAlign="Middle">
+                                                    <Font Size="9pt" Bold="True" />
+                                                    <Padding Left="3pt" Top="0.1in" Bottom="0.1in" />
+                                                  </Style>
+                                                </TextBox>
+                                              </ReportItem>
+                                            </TableGroup>
+                                          </ChildGroups>
+                                        </TableGroup>
+                                      </ChildGroups>
+                                    </TableGroup>
+                                  </ChildGroups>
+                                </TableGroup>
+                              </ChildGroups>
+                            </TableGroup>
+                          </ChildGroups>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+                <TableGroup Name="tableGroup2">
+                  <ReportItem>
+                    <TextBox Width="2.496in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.BIRTH_DATE" Format="{0:MM-dd-yyyy}" CanGrow="True" CanShrink="False" Name="tbDOB" StyleName="">
+                      <Style TextAlign="Left" VerticalAlign="Middle">
+                        <Font Size="9pt" />
+                        <Padding Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                  <ChildGroups>
+                    <TableGroup Name="group20">
+                      <ReportItem>
+                        <TextBox Width="2.496in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.MIDDLE_INITIAL" CanGrow="True" CanShrink="False" Name="tbMiddleInitial" StyleName="">
+                          <Style TextAlign="Left" VerticalAlign="Middle">
+                            <Font Size="9pt" />
+                            <Padding Top="0.1in" Bottom="0.1in" />
+                          </Style>
+                        </TextBox>
+                      </ReportItem>
+                      <ChildGroups>
+                        <TableGroup Name="group17">
+                          <ReportItem>
+                            <TextBox Width="2.496in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.SUFFIX" CanGrow="True" CanShrink="False" Name="tbSuffix" StyleName="">
+                              <Style TextAlign="Left" VerticalAlign="Middle">
+                                <Font Size="9pt" />
+                                <Padding Top="0.1in" Bottom="0.1in" />
+                              </Style>
+                            </TextBox>
+                          </ReportItem>
+                          <ChildGroups>
+                            <TableGroup Name="group14">
+                              <ReportItem>
+                                <TextBox Width="2.496in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.MARITAL_STATUS" CanGrow="True" CanShrink="False" Name="tbMaritalStatus" StyleName="">
+                                  <Style TextAlign="Left" VerticalAlign="Middle">
+                                    <Font Size="9pt" />
+                                    <Padding Top="0.1in" Bottom="0.1in" />
+                                  </Style>
+                                </TextBox>
+                              </ReportItem>
+                              <ChildGroups>
+                                <TableGroup Name="group11">
+                                  <ReportItem>
+                                    <TextBox Width="2.496in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.ADDRESS2" CanGrow="True" CanShrink="False" Name="tbAddressLine2" StyleName="">
+                                      <Style TextAlign="Left" VerticalAlign="Middle">
+                                        <Font Size="9pt" />
+                                        <Padding Top="0.1in" Bottom="0.1in" />
+                                      </Style>
+                                    </TextBox>
+                                  </ReportItem>
+                                  <ChildGroups>
+                                    <TableGroup Name="group8">
+                                      <ReportItem>
+                                        <TextBox Width="2.496in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.STATE" CanGrow="True" CanShrink="False" Name="tbState" StyleName="">
+                                          <Style TextAlign="Left" VerticalAlign="Middle">
+                                            <Font Size="9pt" />
+                                            <Padding Top="0.1in" Bottom="0.1in" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                      <ChildGroups>
+                                        <TableGroup Name="group5">
+                                          <ReportItem>
+                                            <TextBox Width="2.496in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.EMAIL" CanGrow="True" CanShrink="False" Name="tbEmailAddress" StyleName="">
+                                              <Style TextAlign="Left" VerticalAlign="Middle">
+                                                <Font Size="9pt" />
+                                                <Padding Top="0.1in" Bottom="0.1in" />
+                                              </Style>
+                                            </TextBox>
+                                          </ReportItem>
+                                          <ChildGroups>
+                                            <TableGroup Name="group2">
+                                              <ReportItem>
+                                                <TextBox Width="2.496in" Height="0.2in" Left="0in" Top="0in" Value="= Fields.WORK_PHONE" CanGrow="True" CanShrink="False" Name="tbWorkPhone">
+                                                  <Style TextAlign="Left" VerticalAlign="Middle">
+                                                    <Font Size="9pt" />
+                                                    <Padding Top="0.1in" Bottom="0.1in" />
+                                                  </Style>
+                                                </TextBox>
+                                              </ReportItem>
+                                            </TableGroup>
+                                          </ChildGroups>
+                                        </TableGroup>
+                                      </ChildGroups>
+                                    </TableGroup>
+                                  </ChildGroups>
+                                </TableGroup>
+                              </ChildGroups>
+                            </TableGroup>
+                          </ChildGroups>
+                        </TableGroup>
+                      </ChildGroups>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </ColumnGroups>
+              <NoDataStyle TextAlign="Center" />
+            </Table>
+            <TextBox Width="7.391in" Height="0.23in" Left="0.077in" Top="0in" Value="= Fields.DESCRIPTION" CanGrow="False" Name="tbDemoDescription">
+              <Style BackgroundColor="Black" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                <Font Size="11pt" Bold="True" />
+                <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+                <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+              </Style>
+            </TextBox>
+          </Items>
+          <Bindings>
+            <Binding Path="Visible" Expression="= IIf(Fields.SELF_REG_FORM_TYP_CODE = 'DEMOGRAPHICS', True, False)" />
+          </Bindings>
+        </Panel>
+        <Panel Width="7.577in" Height="0.8in" Left="0.3in" Top="2.15in" CanShrink="True" KeepTogether="True" Name="pnlDependents">
+          <Items>
+            <TextBox Width="7.391in" Height="0.23in" Left="0.077in" Top="0in" Value="= Fields.DESCRIPTION" Name="tbDependents">
+              <Style BackgroundColor="Black" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                <Font Size="11pt" Bold="True" />
+                <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+                <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+              </Style>
+            </TextBox>
+            <Table DataSourceName="sdsDependent" Width="7.126in" Height="0.442in" Left="0.2in" Top="0.3in" NoDataMessage="=' No Records to Display '" Name="tblDependents">
+              <Body>
+                <Cells>
+                  <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.191in" Height="0.221in" Left="0in" Top="0in" Value="= Fields.DEPFIRSTNAME" Name="tbDepFirstName">
+                        <Style VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="None" />
+                          <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                          <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                          <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.07in" Height="0.221in" Left="0in" Top="0in" Value="= Fields.DEPLASTNAME" Name="tbDepLastName">
+                        <Style VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="None" />
+                          <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                          <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                          <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="0.642in" Height="0.221in" Left="0in" Top="0in" Value="= Fields.DEPSUFFIX" Name="tbDepSuffix">
+                        <Style VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="None" />
+                          <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                          <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                          <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.207in" Height="0.221in" Left="0in" Top="0in" Value="= Fields.DEPSSN" Name="tbDepSSN" StyleName="">
+                        <Style VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="None" />
+                          <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                          <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                          <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.331in" Height="0.221in" Left="0in" Top="0in" Value="= Fields.DEPDOB" Format="{0:MM-dd-yyyy}" Name="tbDepDOB" StyleName="">
+                        <Style VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="None" />
+                          <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                          <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                          <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="0.747in" Height="0.221in" Left="0in" Top="0in" Value="= Fields.DEPGENDER" Name="tbDepGender" StyleName="">
+                        <Style VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="Solid" />
+                          <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                          <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                          <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="0.938in" Height="0.221in" Left="0in" Top="0in" Value="= Fields.DEPRELATIONSHIP" Name="textBox4" StyleName="">
+                        <Style VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="None" />
+                          <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                          <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                          <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                </Cells>
+                <Columns>
+                  <Column Width="1.191in" />
+                  <Column Width="1.07in" />
+                  <Column Width="0.642in" />
+                  <Column Width="0.938in" />
+                  <Column Width="1.207in" />
+                  <Column Width="1.331in" />
+                  <Column Width="0.747in" />
+                </Columns>
+                <Rows>
+                  <Row Height="0.221in" />
+                </Rows>
+              </Body>
+              <Corner />
+              <Style>
+                <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+                <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+              </Style>
+              <RowGroups>
+                <TableGroup Name="detailTableGroup1">
+                  <Groupings>
+                    <Grouping />
+                  </Groupings>
+                </TableGroup>
+              </RowGroups>
+              <ColumnGroups>
+                <TableGroup Name="tableGroup3">
+                  <ReportItem>
+                    <TextBox Width="1.191in" Height="0.221in" Left="0in" Top="0in" Value="First Name" Name="tbDepFirstNameHdr">
+                      <Style BackgroundColor="LightGray" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                        <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+                <TableGroup Name="tableGroup4">
+                  <ReportItem>
+                    <TextBox Width="1.07in" Height="0.221in" Left="0in" Top="0in" Value="Last Name" Name="tbDepLastNameHdr">
+                      <Style BackgroundColor="LightGray" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="None" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                        <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+                <TableGroup Name="tableGroup5">
+                  <ReportItem>
+                    <TextBox Width="0.642in" Height="0.221in" Left="0in" Top="0in" Value="Suffix" Name="tbDepSuffixHdr">
+                      <Style BackgroundColor="LightGray" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="None" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                        <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+                <TableGroup Name="group38">
+                  <ReportItem>
+                    <TextBox Width="0.938in" Height="0.221in" Left="0in" Top="0in" Value="Relationship" Name="textBox3" StyleName="">
+                      <Style BackgroundColor="LightGray" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="None" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                        <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+                <TableGroup Name="group29">
+                  <ReportItem>
+                    <TextBox Width="1.207in" Height="0.221in" Left="0in" Top="0in" Value="SSN" Name="tbDepSSNHdr" StyleName="">
+                      <Style BackgroundColor="LightGray" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="None" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                        <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+                <TableGroup Name="group30">
+                  <ReportItem>
+                    <TextBox Width="1.331in" Height="0.221in" Left="0in" Top="0in" Value="Date of Birth" Name="tbDepDOBHdr" StyleName="">
+                      <Style BackgroundColor="LightGray" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="None" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                        <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+                <TableGroup Name="group31">
+                  <ReportItem>
+                    <TextBox Width="0.747in" Height="0.221in" Left="0in" Top="0in" Value="Gender" Name="tbDepGenderHdr" StyleName="">
+                      <Style BackgroundColor="LightGray" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                        <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+              </ColumnGroups>
+              <NoDataStyle TextAlign="Center" />
+            </Table>
+          </Items>
+          <Bindings>
+            <Binding Path="Visible" Expression="= IIf(Fields.SELF_REG_FORM_TYP_CODE = 'DEPENDENTS', True, False)" />
+          </Bindings>
+        </Panel>
+        <Panel Width="7.577in" Height="0.849in" Left="0.313in" Top="3.88in" CanShrink="True" KeepTogether="True" Name="pnlAttachments">
+          <Style>
+            <Padding Bottom="5pt" />
+          </Style>
+          <Items>
+            <Table DataSourceName="sdsAttachments" Width="7.125in" Height="0.48in" Left="0.2in" Top="0.3in" NoDataMessage="=' No Records to Display '" Name="tblAttachments">
+              <Body>
+                <Cells>
+                  <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="3.592in" Height="0.24in" Left="0in" Top="0in" Value="= Fields.DESCRIPTION" CanGrow="True" CanShrink="False" Name="tbDescription">
+                        <Style TextAlign="Center" VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="Solid" />
+                          <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                          <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                          <Padding Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="3.533in" Height="0.24in" Left="0in" Top="0in" Value="= Fields.FILENAME" CanGrow="True" CanShrink="False" Name="tbFileName">
+                        <Style TextAlign="Center" VerticalAlign="Middle" LineWidth="5pt">
+                          <Font Size="9pt" />
+                          <BorderStyle Top="Solid" Bottom="Solid" Left="None" Right="Solid" />
+                          <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                          <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                          <Padding Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                </Cells>
+                <Columns>
+                  <Column Width="3.592in" />
+                  <Column Width="3.533in" />
+                </Columns>
+                <Rows>
+                  <Row Height="0.24in" />
+                </Rows>
+              </Body>
+              <Corner />
+              <Style>
+                <BorderStyle Default="Solid" Top="None" Bottom="None" Left="Solid" Right="None" />
+                <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+              </Style>
+              <RowGroups>
+                <TableGroup Name="detailTableGroup3">
+                  <Groupings>
+                    <Grouping />
+                  </Groupings>
+                </TableGroup>
+              </RowGroups>
+              <ColumnGroups>
+                <TableGroup Name="tableGroup9">
+                  <ReportItem>
+                    <TextBox Width="3.592in" Height="0.24in" Left="0in" Top="0in" Value="Description" CanGrow="True" CanShrink="False" Name="tbDescriptionHdr">
+                      <Style BackgroundColor="LightGray" TextAlign="Center" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                        <Padding Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+                <TableGroup Name="tableGroup10">
+                  <ReportItem>
+                    <TextBox Width="3.533in" Height="0.24in" Left="0in" Top="0in" Value="File Name" CanGrow="True" CanShrink="False" Name="tbFileNameHdr">
+                      <Style BackgroundColor="LightGray" TextAlign="Center" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                        <Padding Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+              </ColumnGroups>
+              <NoDataStyle TextAlign="Center" />
+            </Table>
+            <TextBox Width="7.391in" Height="0.23in" Left="0.077in" Top="0in" Value="= Fields.DESCRIPTION" CanGrow="False" Name="tbAttachmentsHdr">
+              <Style BackgroundColor="Black" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                <Font Size="11pt" Bold="True" />
+                <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+                <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+              </Style>
+            </TextBox>
+          </Items>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIf(Fields.SELF_REG_FORM_TYP_CODE = 'ATTACHMENTS', True, False)" />
+          </Bindings>
+        </Panel>
+        <Panel Width="7.577in" Height="0.83in" Left="0.3in" Top="3in" CanShrink="True" KeepTogether="False" Name="pnlBeneficiaries">
+          <Items>
+            <Table Width="7.115in" Height="0.48in" Left="0.2in" Top="0.3in" NoDataMessage="=' No Records to Display '" Name="tblBeneficiaries">
+              <Body>
+                <Cells>
+                  <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="0.845in" Height="0.24in" Left="0in" Top="0in" Value="= Fields.PLAN" Name="tbPlans">
+                        <Style VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.07in" Height="0.24in" Left="0in" Top="0in" Value="= Fields.NAME" Name="tbName">
+                        <Style VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="2" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.08in" Height="0.24in" Left="0in" Top="0in" Value="= Fields.BENEFICIARYID" Name="tbbeneficiary">
+                        <Style VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="3" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="0.963in" Height="0.24in" Left="0in" Top="0in" Value="= Fields.RELATIONSHIP" Name="tbRelationship" StyleName="">
+                        <Style VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="4" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.014in" Height="0.24in" Left="0in" Top="0in" Value="= Fields.PERCENTAGE" Name="tbPercentage" StyleName="">
+                        <Style VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="5" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.014in" Height="0.24in" Left="0in" Top="0in" Value="= Fields.DOB" Format="{0:MM-dd-yyyy}" Name="tbBenDOB" StyleName="">
+                        <Style VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="6" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="1.129in" Height="0.24in" Left="0in" Top="0in" Value="= Fields.ADDRESS" Name="tbAddress" StyleName="">
+                        <Style VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                </Cells>
+                <Columns>
+                  <Column Width="0.845in" />
+                  <Column Width="1.07in" />
+                  <Column Width="1.08in" />
+                  <Column Width="0.963in" />
+                  <Column Width="1.014in" />
+                  <Column Width="1.014in" />
+                  <Column Width="1.129in" />
+                </Columns>
+                <Rows>
+                  <Row Height="0.24in" />
+                </Rows>
+              </Body>
+              <Corner />
+              <Style Visible="False">
+                <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+                <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+              </Style>
+              <RowGroups>
+                <TableGroup Name="detailTableGroup2">
+                  <Groupings>
+                    <Grouping />
+                  </Groupings>
+                </TableGroup>
+              </RowGroups>
+              <ColumnGroups>
+                <TableGroup Name="tableGroup6">
+                  <ReportItem>
+                    <TextBox Width="0.845in" Height="0.24in" Left="0in" Top="0in" Value="Plans" Name="tbPlansHdr">
+                      <Style BackgroundColor="224, 224, 224" TextAlign="Left" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+                <TableGroup Name="tableGroup7">
+                  <ReportItem>
+                    <TextBox Width="1.07in" Height="0.24in" Left="0in" Top="0in" Value="Name" Name="tbNameHdr">
+                      <Style BackgroundColor="224, 224, 224" TextAlign="Left" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+                <TableGroup Name="tableGroup8">
+                  <ReportItem>
+                    <TextBox Width="1.08in" Height="0.24in" Left="0in" Top="0in" Value="Beneficiary" Name="tbBeneficiaryHdr">
+                      <Style BackgroundColor="224, 224, 224" TextAlign="Left" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+                <TableGroup Name="group32">
+                  <ReportItem>
+                    <TextBox Width="0.963in" Height="0.24in" Left="0in" Top="0in" Value="Relationship" Name="tbRelationshipHdr" StyleName="">
+                      <Style BackgroundColor="224, 224, 224" TextAlign="Left" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+                <TableGroup Name="group33">
+                  <ReportItem>
+                    <TextBox Width="1.014in" Height="0.24in" Left="0in" Top="0in" Value="Percentage" Name="tbPercentageHdr" StyleName="">
+                      <Style BackgroundColor="224, 224, 224" TextAlign="Left" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+                <TableGroup Name="group34">
+                  <ReportItem>
+                    <TextBox Width="1.014in" Height="0.24in" Left="0in" Top="0in" Value="Date Of Birth" Name="tbBenDOBHdr" StyleName="">
+                      <Style BackgroundColor="224, 224, 224" TextAlign="Left" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+                <TableGroup Name="group35">
+                  <ReportItem>
+                    <TextBox Width="1.129in" Height="0.24in" Left="0in" Top="0in" Value="Address" Name="tbAddressHdr" StyleName="">
+                      <Style BackgroundColor="224, 224, 224" TextAlign="Left" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <Padding Left="4pt" Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+              </ColumnGroups>
+              <NoDataStyle TextAlign="Center" />
+            </Table>
+            <TextBox Width="7.391in" Height="0.23in" Left="0.077in" Top="0in" Value="= Fields.DESCRIPTION" Name="tbBeneficiaries">
+              <Style Visible="False" BackgroundColor="Black" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                <Font Size="11pt" Bold="True" />
+                <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+                <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+              </Style>
+            </TextBox>
+          </Items>
+        </Panel>
+        <Panel Width="7.59in" Height="1.55in" Left="0.3in" Top="4.75in" CanShrink="True" KeepTogether="True" Name="pnlCustomForm">
+          <Items>
+            <TextBox Width="7.391in" Height="0.23in" Left="0.077in" Top="0in" Value="= Fields.DESCRIPTION" Name="tbCustomForm">
+              <Style BackgroundColor="Black" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                <Font Size="11pt" Bold="True" />
+                <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+                <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+              </Style>
+            </TextBox>
+            <Table DataSourceName="sdsCustomForm" Width="7.184in" Height="1.202in" Left="0.2in" Top="0.3in" NoDataMessage="= iif(Parameters.P_APPROVE_FLAG.Value = 'Y' AND Fields.CUSTOM_FORM_REPORT_TYPE = 'HR_FI9', 'The Federal I9 information that was submitted can be found in the I9 folder', 'No Records to display')" Name="pnlCustomFormDet">
+              <Body>
+                <Cells>
+                  <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="0.273cm" Height="0.252in" Left="0in" Top="0in" CanShrink="True" Name="textBox2" StyleName="">
+                        <Style>
+                          <Font Name="Segoe UI" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="1" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="0.273cm" Height="0.252in" Left="0in" Top="0in" Name="textBox47" StyleName="" />
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="2" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="0.273cm" Height="67.02px" Left="0in" Top="0in" Name="textBox44" StyleName="">
+                        <Style VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <Padding Top="5px" Bottom="5px" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                </Cells>
+                <Columns>
+                  <Column Width="0.273cm" />
+                </Columns>
+                <Rows>
+                  <Row Height="0.252in" />
+                  <Row Height="0.252in" />
+                  <Row Height="67.02px" />
+                </Rows>
+              </Body>
+              <Corner />
+              <RowGroups>
+                <TableGroup Name="rowGroup">
+                  <ChildGroups>
+                    <TableGroup Name="group7">
+                      <ChildGroups>
+                        <TableGroup Name="group3">
+                          <ReportItem>
+                            <TextBox Width="7.077in" Height="0.252in" Left="0in" Top="0in" Value="= Fields.PANEL_DESC" CanGrow="True" CanShrink="True" Name="tbPanel" StyleName="">
+                              <Style BackgroundColor="ActiveBorder" Color="Black" TextAlign="Left" VerticalAlign="Middle">
+                                <Font Name="Segoe UI" Size="10pt" Bold="True" />
+                                <Padding Left="0.1in" Top="0.1in" Bottom="0.1in" />
+                              </Style>
+                              <ConditionalFormatting>
+                                <FormattingRule>
+                                  <Filters>
+                                    <Filter Expression="= Count(Fields.ANSWER_TEXT)" Operator="Equal" Value="0" />
+                                  </Filters>
+                                </FormattingRule>
+                              </ConditionalFormatting>
+                              <Bindings>
+                                <Binding Path="Visible" Expression="=IIF(Fields.PANEL_DESC is Nothing, False,True)" />
+                              </Bindings>
+                            </TextBox>
+                          </ReportItem>
+                          <ChildGroups>
+                            <TableGroup Name="group4">
+                              <ChildGroups>
+                                <TableGroup Name="group5" />
+                              </ChildGroups>
+                            </TableGroup>
+                          </ChildGroups>
+                        </TableGroup>
+                        <TableGroup Name="group8">
+                          <ChildGroups>
+                            <TableGroup Name="group18">
+                              <ChildGroups>
+                                <TableGroup Name="group9">
+                                  <ReportItem>
+                                    <TextBox Width="7.077in" Height="0.252in" Left="0in" Top="0in" Value="= Fields.SECTION_DESC" CanShrink="True" Name="tbSection" StyleName="">
+                                      <Style BackgroundColor="LightGray" TextAlign="Left" VerticalAlign="Middle">
+                                        <Font Size="10pt" Bold="True" />
+                                        <Padding Left="0.1in" Top="0.1in" Bottom="0.1in" />
+                                      </Style>
+                                      <Bindings>
+                                        <Binding Path="Visible" Expression="=IIF(Fields.SECTION_DESC is Nothing, False, True)" />
+                                      </Bindings>
+                                    </TextBox>
+                                  </ReportItem>
+                                  <ChildGroups>
+                                    <TableGroup Name="group13">
+                                      <ChildGroups>
+                                        <TableGroup Name="group15" />
+                                      </ChildGroups>
+                                    </TableGroup>
+                                  </ChildGroups>
+                                </TableGroup>
+                                <TableGroup Name="rowGroup2">
+                                  <ChildGroups>
+                                    <TableGroup Name="group30">
+                                      <ReportItem>
+                                        <TextBox Width="0.59in" Height="67.02px" Left="0in" Top="0in" Value="= Fields.QUESTION_NUMBER" Name="tbQuestionNum" StyleName="">
+                                          <Style VerticalAlign="Top">
+                                            <Font Size="9pt" />
+                                            <Padding Left="0.1in" Top="5px" Bottom="5px" />
+                                          </Style>
+                                        </TextBox>
+                                      </ReportItem>
+                                      <ChildGroups>
+                                        <TableGroup Name="group32">
+                                          <ReportItem>
+                                            <HtmlTextBox Width="3.15in" Height="67.02px" Left="0in" Top="0in" Value="{Fields.QUESTION_TEXT}" Name="htbQuestionText" StyleName="">
+                                              <Style VerticalAlign="Top">
+                                                <Font Name="Arial" Size="9pt" />
+                                                <Padding Left="2pt" Top="5px" Bottom="5px" />
+                                              </Style>
+                                            </HtmlTextBox>
+                                          </ReportItem>
+                                          <ChildGroups>
+                                            <TableGroup Name="group33">
+                                              <ReportItem>
+                                                <Panel Width="3.337in" Height="67.02px" Left="0in" Top="0in" Name="pnlAnswers" StyleName="">
+                                                  <Style VerticalAlign="Middle">
+                                                    <Font Name="Arial" Size="9pt" />
+                                                    <Padding Left="10px" Top="5px" Bottom="5px" />
+                                                  </Style>
+                                                  <Items>
+                                                    <TextBox Width="1.656in" Height="0.394in" Left="0in" Top="0in" Value="= Fields.ANSWER_TEXT" CanShrink="True" Name="tbAnswerText">
+                                                      <Style VerticalAlign="Top">
+                                                        <Font Bold="True" />
+                                                      </Style>
+                                                      <Bindings>
+                                                        <Binding Path="Visible" Expression="= iif(Fields.ANSWER_TYPE = 'SIGNATURE', False, True )" />
+                                                      </Bindings>
+                                                    </TextBox>
+                                                    <PictureBox Width="1.49in" Height="0.394in" Left="1.656in" Top="0in" Sizing="Stretch" Name="pbSign">
+                                                      <Style TextAlign="Left" VerticalAlign="Middle">
+                                                        <Font Bold="True" />
+                                                        <Padding Top="2.5pt" />
+                                                      </Style>
+                                                      <Bindings>
+                                                        <Binding Path="Visible" Expression="= iif(Fields.ANSWER_TYPE = 'SIGNATURE', True,  False )" />
+                                                        <Binding Path="Value" Expression="=IIF(Fields.ANSWER_TYPE='SIGNATURE', Fields.ANSWER_TEXT, Null)" />
+                                                      </Bindings>
+                                                    </PictureBox>
+                                                    <TextBox Width="2.865in" Height="0.2in" Left="0in" Top="0.394in" Value="= Fields.DETAILED_ANSWER_TEXT" CanShrink="True" Name="tbDetailText">
+                                                      <Style VerticalAlign="Bottom">
+                                                        <Font Bold="True" />
+                                                      </Style>
+                                                      <Bindings>
+                                                        <Binding Path="Visible" Expression="=IIF(Fields.DETAILED_ANSWER_TEXT is Nothing, False, True)" />
+                                                        <Binding Path="Value" Expression="=IIF(Fields.DETAILED_ANSWER_TEXT is Nothing Or Fields.DETAILED_ANSWER_TEXT.Length = 0, Null, Fields.DETAILED_ANSWER_TEXT)" />
+                                                      </Bindings>
+                                                    </TextBox>
+                                                  </Items>
+                                                </Panel>
+                                              </ReportItem>
+                                              <ChildGroups>
+                                                <TableGroup Name="group34">
+                                                  <ChildGroups>
+                                                    <TableGroup Name="group35" />
+                                                  </ChildGroups>
+                                                </TableGroup>
+                                              </ChildGroups>
+                                            </TableGroup>
+                                          </ChildGroups>
+                                        </TableGroup>
+                                      </ChildGroups>
+                                    </TableGroup>
+                                  </ChildGroups>
+                                  <Groupings>
+                                    <Grouping Expression="= Fields.CUST_FORM_QUES_ID" />
+                                  </Groupings>
+                                </TableGroup>
+                              </ChildGroups>
+                              <Groupings>
+                                <Grouping Expression="= Fields.SECTION_DESC" />
+                              </Groupings>
+                            </TableGroup>
+                          </ChildGroups>
+                        </TableGroup>
+                      </ChildGroups>
+                      <Groupings>
+                        <Grouping Expression="= Fields.PANEL_DESC" />
+                      </Groupings>
+                    </TableGroup>
+                  </ChildGroups>
+                </TableGroup>
+              </RowGroups>
+              <ColumnGroups>
+                <TableGroup Name="tableGroup" />
+              </ColumnGroups>
+              <NoDataStyle TextAlign="Center">
+                <Font Size="15pt" Bold="True" />
+              </NoDataStyle>
+            </Table>
+          </Items>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIf(Fields.SELF_REG_FORM_TYP_CODE = 'CUSTOMFORMS', True, False)" />
+          </Bindings>
+        </Panel>
+        <Panel Width="7.577in" Height="0.849in" Left="0.3in" Top="6.3in" CanShrink="True" KeepTogether="True" Name="pnlI9Doc">
+          <Style>
+            <Padding Bottom="5pt" />
+          </Style>
+          <Items>
+            <Table DataSourceName="sdsI9Document" Width="7.125in" Height="0.48in" Left="0.2in" Top="0.3in" NoDataMessage="= iif(Parameters.P_APPROVE_FLAG.Value = 'Y' , 'The I9 supporting documents that was submitted can be found in the I9 folder', 'No Records to display')" Name="tbI9Doc">
+              <Body>
+                <Cells>
+                  <TableCell RowIndex="0" ColumnIndex="0" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="3.592in" Height="0.24in" Left="0in" Top="0in" Value="= Fields.DESCRIPTION" CanGrow="True" CanShrink="False" Name="tbdesc">
+                        <Style TextAlign="Center" VerticalAlign="Middle">
+                          <Font Size="9pt" />
+                          <BorderStyle Top="None" Bottom="Solid" Left="Solid" Right="Solid" />
+                          <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                          <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                          <Padding Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                  <TableCell RowIndex="0" ColumnIndex="1" RowSpan="1" ColumnSpan="1">
+                    <ReportItem>
+                      <TextBox Width="3.533in" Height="0.24in" Left="0in" Top="0in" Value="= Fields.FILENAME" CanGrow="True" CanShrink="False" Name="tbFNameHdr">
+                        <Style TextAlign="Center" VerticalAlign="Middle" LineWidth="5pt">
+                          <Font Size="9pt" />
+                          <BorderStyle Top="Solid" Bottom="Solid" Left="None" Right="Solid" />
+                          <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                          <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                          <Padding Top="0.1in" Bottom="0.1in" />
+                        </Style>
+                      </TextBox>
+                    </ReportItem>
+                  </TableCell>
+                </Cells>
+                <Columns>
+                  <Column Width="3.592in" />
+                  <Column Width="3.533in" />
+                </Columns>
+                <Rows>
+                  <Row Height="0.24in" />
+                </Rows>
+              </Body>
+              <Corner />
+              <Style>
+                <BorderStyle Default="Solid" Top="None" Bottom="None" Left="Solid" Right="None" />
+                <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+              </Style>
+              <RowGroups>
+                <TableGroup Name="detailTableGroup3">
+                  <Groupings>
+                    <Grouping />
+                  </Groupings>
+                </TableGroup>
+              </RowGroups>
+              <ColumnGroups>
+                <TableGroup Name="tableGroup9">
+                  <ReportItem>
+                    <TextBox Width="3.592in" Height="0.24in" Left="0in" Top="0in" Value="Description" CanGrow="True" CanShrink="False" Name="tbdescHdr">
+                      <Style BackgroundColor="LightGray" TextAlign="Center" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                        <Padding Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+                <TableGroup Name="tableGroup10">
+                  <ReportItem>
+                    <TextBox Width="3.533in" Height="0.24in" Left="0in" Top="0in" Value="File Name" CanGrow="True" CanShrink="False" Name="tbFName">
+                      <Style BackgroundColor="LightGray" TextAlign="Center" VerticalAlign="Middle">
+                        <Font Size="9pt" Bold="True" />
+                        <BorderStyle Top="Solid" Bottom="Solid" Left="Solid" Right="Solid" />
+                        <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                        <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+                        <Padding Top="0.1in" Bottom="0.1in" />
+                      </Style>
+                    </TextBox>
+                  </ReportItem>
+                </TableGroup>
+              </ColumnGroups>
+              <NoDataStyle TextAlign="Center">
+                <Font Size="15pt" Bold="True" />
+              </NoDataStyle>
+            </Table>
+            <TextBox Width="7.391in" Height="0.23in" Left="0.077in" Top="0in" Value="= Fields.DESCRIPTION" CanGrow="False" Name="tbI9Hdr">
+              <Style BackgroundColor="Black" Color="White" TextAlign="Center" VerticalAlign="Middle">
+                <Font Size="11pt" Bold="True" />
+                <BorderStyle Top="None" Bottom="None" Left="None" Right="None" />
+                <BorderColor Top="Black" Bottom="Black" Left="Black" Right="Black" />
+                <BorderWidth Top="1pt" Bottom="1pt" Left="1pt" Right="1pt" />
+              </Style>
+            </TextBox>
+          </Items>
+          <Bindings>
+            <Binding Path="Visible" Expression="=IIf(Fields.SELF_REG_FORM_TYP_CODE = 'I9_DOCUMENTS', True, False)" />
+          </Bindings>
+        </Panel>
+      </Items>
+    </DetailSection>
+    <PageFooterSection Height="0.435in" Name="pfsInvitationData">
+      <Items>
+        <Shape Width="7.35in" Height="0.05in" Left="0.4in" Top="0in" Name="HLine">
+          <Style>
+            <Font Bold="True" />
+          </Style>
+          <ShapeType>
+            <LineShape Direction="EW" />
+          </ShapeType>
+        </Shape>
+        <TextBox Width="2.58in" Height="0.2in" Left="0.4in" Top="0.117in" Value="= Now()" Format="{0:D}" Name="tbDateFtr">
+          <Style TextAlign="Left" VerticalAlign="Middle">
+            <Font Name="Arial" Bold="False" />
+          </Style>
+        </TextBox>
+        <TextBox Width="2.5in" Height="0.2in" Left="5.2in" Top="0.117in" Value="='Page ' + PageNumber + ' of ' + PageCount" Name="tbPageIndexFtr">
+          <Style TextAlign="Right" VerticalAlign="Middle">
+            <Font Name="Arial" Bold="False" />
+          </Style>
+        </TextBox>
+      </Items>
+    </PageFooterSection>
+  </Items>
+  <PageSettings PaperKind="Letter" Landscape="False" ColumnCount="1" ColumnSpacing="0in" ContinuousPaper="False">
+    <Margins>
+      <MarginsU Left="0in" Right="0in" Top="0in" Bottom="0.3in" />
+    </Margins>
+  </PageSettings>
+  <StyleSheet>
+    <StyleRule>
+      <Style>
+        <Padding Left="2pt" Right="2pt" />
+      </Style>
+      <Selectors>
+        <TypeSelector Type="TextItemBase" />
+        <TypeSelector Type="HtmlTextBox" />
+      </Selectors>
+    </StyleRule>
+  </StyleSheet>
+  <ReportParameters>
+    <ReportParameter Name="P_SELF_REG_INV_HDR_ID" Type="Integer">
+      <Value>
+        <String></String>
+      </Value>
+    </ReportParameter>
+    <ReportParameter Name="P_APPROVE_FLAG">
+      <Value>
+        <String>N</String>
+      </Value>
+    </ReportParameter>
+  </ReportParameters>
+</Report>
